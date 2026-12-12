@@ -4,112 +4,170 @@
 <meta charset="utf-8">
 <title>Yapay Kaptan – İstanbul Boğazı</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=13">
 <script type="importmap">
   { "imports": { "three": "./vendor/three.module.min.js" } }
 </script>
 </head>
 <body>
 <div id="app">
-  <header>
-    <div class="brand">⚓ Yapay Kaptan <span class="sub">İstanbul Boğazı · güneyden kuzeye tanker geçişi</span></div>
-    <div class="runsel">
-      <label>Senaryo <select id="runSelect"></select></label>
+  <!-- 3B sahne: tam ekran, tüm arayüz üstünde yüzen cam kartlar -->
+  <section id="view3d">
+    <canvas id="c3d"></canvas>
+    <div id="labels"></div>
+    <div id="dpad" class="hidden">
+      <button data-k="ArrowUp" class="u">▲</button><button data-k="ArrowLeft" class="l">◀</button><button data-k="ArrowRight" class="r">▶</button><button data-k="ArrowDown" class="d">▼</button>
+      <button data-k="ShiftLeft" class="run">Koş</button><button id="btnFP" class="fp">Göz</button>
     </div>
-    <div class="cams">
+    <div id="avatarHint" class="glass hidden">⬆⬇ yürü · ⬅➡ dön · Shift koş · V 1./3. şahıs · fare ile bak</div>
+    <div id="attrib"></div>
+  </section>
+
+  <!-- sol üst: marka + senaryo -->
+  <div class="brandcard glass">
+    <div class="logo">YK</div>
+    <div class="brand">
+      <div class="name">Yapay Kaptan</div>
+      <div class="sub">İstanbul Boğazı · güneyden kuzeye tanker geçişi</div>
+    </div>
+    <div class="vsep"></div>
+    <label class="runsel">
+      <span class="cap">Senaryo</span>
+      <select id="runSelect"></select>
+    </label>
+  </div>
+
+  <!-- sol üst, altında: kaptan (model) seçici -->
+  <div id="capSwitch" class="glass" title="Kaptanı değiştir (zaman korunur) · Başlat: baştan oynat">
+    <span class="cap">Kaptan</span>
+    <button data-k="mlp_v2" class="gru mlp" title="Eğitilmiş MLP V2: her 30 sn karar verir (canlı)">MLP V2</button>
+    <button data-k="mlp_v1" class="gru mlp" title="Eğitilmiş MLP V1: her 30 sn karar verir (canlı)">MLP V1</button>
+    <i class="csep"></i>
+    <button data-k="gru_v2" class="gru" title="Eğitilmiş GRU V2: her 30 sn karar verir (canlı)">GRU V2</button>
+    <button data-k="gru_v1" class="gru" title="Eğitilmiş GRU V1: her 30 sn karar verir (canlı)">GRU V1</button>
+    <button data-k="gru_v2g" class="gru" title="GRU V2 + gemi boyutlarını gören gövde koruması">GRU V2 + koruma</button>
+    <button data-k="gru_v1g" class="gru" title="GRU V1 + gemi boyutlarını gören gövde koruması">GRU V1 + koruma</button>
+    <i class="csep"></i>
+    <button data-k="teslim">Politika + denetçi (teslim)</button>
+    <button data-k="eski">kNN + güvenlik (eski)</button>
+    <button data-k="catboost">CatBoost (deney)</button>
+    <button id="btnStart" class="start" title="Seçili senaryo ve kaptanla simülasyonu baştan başlat">▶ Başlat</button>
+  </div>
+
+  <!-- üst orta: pusula + baş -->
+  <div id="compassWrap">
+    <div id="compass" class="glass"><div id="compassTape"></div><div class="mark"></div></div>
+    <div class="hdg"><span id="hHdgBig">–</span><small>HDG</small></div>
+    <div id="safetyBadge" class="hidden">GÜVENLİK KATMANI DEVREDE</div>
+    <div id="contactBadge" class="hidden">GÖVDE TEMASI</div>
+  </div>
+
+  <!-- sağ üst: kamera + katmanlar -->
+  <div class="topright">
+    <div class="cams glass">
       <button data-cam="bridge" class="on" title="Köprüüstünden bakış (fare ile sağa-sola bak)">Köprüüstü</button>
       <button data-cam="chase" title="Arkadan takip">Takip</button>
       <button data-cam="orbit" title="Serbest kamera">Serbest</button>
       <button data-cam="cine" title="Sinematik dönen kamera (sunum için)">Sinematik</button>
       <button data-cam="avatar" title="Gemide yürüyen mürettebat (ok tuşları)">Mürettebat</button>
     </div>
-    <select id="tod" title="Günün saati"><option value="gun">☀ Gündüz</option><option value="aksam">🌅 Gün batımı</option><option value="gece">🌙 Gece</option></select>
-    <div class="toggles">
-      <label><input type="checkbox" id="tgAR" checked> AR katmanı</label>
-      <label><input type="checkbox" id="tgLabels" checked> Etiketler</label>
-      <label><input type="checkbox" id="tgGhost" checked> Gerçek kaptan</label>
+    <div class="chips">
+      <label class="chip glass sel"><select id="tod" title="Günün saati"><option value="gun">Gündüz</option><option value="aksam">Gün batımı</option><option value="gece">Gece</option></select></label>
+      <label class="chip glass"><input type="checkbox" id="tgAR" checked><i class="dot"></i>AR</label>
+      <label class="chip glass"><input type="checkbox" id="tgLabels" checked><i class="dot"></i>Etiket</label>
+      <label class="chip glass ghost"><input type="checkbox" id="tgGhost" checked><i class="dot"></i>Gerçek kaptan</label>
     </div>
-  </header>
+  </div>
 
-  <main>
-    <section id="view3d">
-      <canvas id="c3d"></canvas>
-      <div id="labels"></div>
-      <div id="hud">
-        <div class="hud-row"><span class="k">SOG</span><span id="hSog" class="v">–</span><span class="u">kn</span></div>
-        <div class="hud-row"><span class="k">HDG</span><span id="hHdg" class="v">–</span><span class="u">°</span></div>
-        <div class="hud-row"><span class="k">ROT</span><span id="hRot" class="v">–</span><span class="u">°/dk</span></div>
-        <div class="hud-row"><span class="k">COG</span><span id="hCog" class="v">–</span><span class="u">°</span></div>
-      </div>
-      <div id="compass"><div id="compassTape"></div><div class="mark"></div></div>
-      <div id="safetyBadge" class="hidden">GÜVENLİK KATMANI DEVREDE</div>
-      <div id="attrib"></div>
-      <div id="dpad" class="hidden">
-        <button data-k="ArrowUp" class="u">▲</button><button data-k="ArrowLeft" class="l">◀</button><button data-k="ArrowRight" class="r">▶</button><button data-k="ArrowDown" class="d">▼</button>
-        <button data-k="ShiftLeft" class="run">Koş</button><button id="btnFP" class="fp">Göz</button>
-      </div>
-      <div id="avatarHint" class="hidden">⬆⬇ yürü · ⬅➡ dön · Shift koş · V 1./3. şahıs · fare ile bak</div>
-    </section>
+  <!-- sol alt: seyir göstergeleri -->
+  <div id="hud" class="glass">
+    <div class="big"><span id="hSog" class="v">–</span><span class="u">kn</span><span class="k">SOG</span></div>
+    <div class="row">
+      <div><span class="k">HDG</span><span><b id="hHdg">–</b>°</span></div>
+      <div><span class="k">ROT</span><span><b id="hRot">–</b>°/dk</span></div>
+      <div><span class="k">COG</span><span><b id="hCog">–</b>°</span></div>
+    </div>
+  </div>
 
-    <aside id="side">
-      <div class="panel">
-        <h3>Harita</h3>
-        <canvas id="c2d"></canvas>
-        <div class="hint">Tekerlek: yakınlaştır · sürükle: kaydır · <label><input type="checkbox" id="tgFollow" checked> gemiyi takip et</label></div>
+  <!-- sağ sütun -->
+  <aside id="side">
+    <div id="gruPanel" class="panel glass gru hidden">
+      <h3><span id="gFam">GRU</span> kaptan <span class="small" id="gStatus">–</span></h3>
+      <div class="gru-grid">
+        <span class="k">Model</span><span id="gModel">–</span>
+        <span class="k">Simülasyon süresi</span><span id="gTime">–</span>
+        <span class="k">Anlık SOG · COG</span><span id="gNow">–</span>
+        <span class="k">Ham model önerisi</span><span id="gRaw">–</span>
+        <span class="k">Uygulanan komut</span><span id="gCmd">–</span>
+        <span class="k">En yakın gemi</span><span id="gNear">–</span>
+        <span class="k">En kritik CPA · TCPA</span><span id="gCpa">–</span>
+        <span class="k">Sağ · sol trafik riski</span><span id="gRisk">–</span>
+        <span class="k">Güvenlik müdahalesi</span><span id="gSafe">–</span>
+        <span class="k" title="Gövde teması (gemi boyutlarıyla dikdörtgenler çakışıyor) veya merkezler arası < 50 m (teslim/kontrol.py kuralı)">Çarpışma</span><span id="gResmi">–</span>
+        <span class="k" title="Gövde korumalı sürümlerde: gövde denetçisinin komutu değiştirdiği adım sayısı">Gövde koruması</span><span id="gHull">–</span>
       </div>
+      <div id="gErr" class="gru-err hidden"></div>
+    </div>
 
-      <div class="panel risk">
-        <h3>Risk puanı</h3>
-        <div class="risk-top">
+    <div class="panel glass risk">
+      <div class="risk-top">
+        <div class="ring">
+          <svg viewBox="0 0 84 84"><circle class="trk" cx="42" cy="42" r="36"/><circle id="riskArc" cx="42" cy="42" r="36" transform="rotate(-90 42 42)"/></svg>
           <div id="riskVal" class="risk-val">–</div>
-          <div>
-            <div id="riskLvl" class="risk-lvl">–</div>
-            <div class="risk-tgt" id="riskTgt"></div>
-          </div>
         </div>
-        <div class="bars">
-          <div class="bar"><span>Çarpışma</span><i><b id="bCol"></b></i><em id="vCol"></em></div>
-          <div class="bar"><span>Karaya / şerit</span><i><b id="bGnd"></b></i><em id="vGnd"></em></div>
-          <div class="bar"><span>Hız</span><i><b id="bSpd"></b></i><em id="vSpd"></em></div>
-          <div class="bar"><span>Manevra</span><i><b id="bMan"></b></i><em id="vMan"></em></div>
+        <div class="risk-txt">
+          <div id="riskLvl" class="risk-lvl">–</div>
+          <div class="risk-tgt" id="riskTgt"></div>
         </div>
       </div>
-
-      <div class="panel">
-        <h3>Hedefler <span class="small">(CPA/TCPA, risk sırasıyla)</span></h3>
-        <table id="tgtTable">
-          <thead><tr><th>Gemi</th><th>Tip</th><th>Mesafe</th><th>Kerteriz</th><th>CPA</th><th>TCPA</th></tr></thead>
-          <tbody></tbody>
-        </table>
+      <div class="bars">
+        <div class="bar" title="En riskli hedefin CPA/TCPA riski"><span id="lCol">Çarpışma</span><i><b id="bCol"></b></i><em id="vCol"></em><small id="uCol"></small></div>
+        <div class="bar" title="Karaya / 10 m altı sığ suya yakınlık (250 m ≈ 37, 0 m = 100)"><span id="lGnd">Kara yakınlığı</span><i><b id="bGnd"></b></i><em id="vGnd"></em><small id="uGnd"></small></div>
+        <div class="bar" title="Gerçek kaptanların bu noktadaki hızından sapma (ortanca = 0, %10/%90 dilim = 50)"><span id="lSpd">Hız sapması</span><i><b id="bSpd"></b></i><em id="vSpd"></em><small id="uSpd"></small></div>
+        <div class="bar" title="Dönüş hızının fizik sınırına oranı"><span id="lMan">Dönüş</span><i><b id="bMan"></b></i><em id="vMan"></em><small id="uMan"></small></div>
       </div>
+    </div>
 
-      <div class="panel">
-        <h3>AIS anomalileri <span class="small" id="anCount">(şu ana kadar tespit edilen)</span></h3>
-        <div id="anList" class="anlist"></div>
-      </div>
+    <div class="panel glass">
+      <h3>Yakın hedefler <span class="small">CPA/TCPA · risk sırası</span></h3>
+      <table id="tgtTable">
+        <thead><tr><th>Gemi</th><th>Tip · mesafe</th><th>Kert.</th><th class="rt">CPA · TCPA</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
 
-      <div class="panel">
-        <h3>Senaryo özeti</h3>
-        <div id="summary" class="summary"></div>
-      </div>
-    </aside>
-  </main>
+    <div class="panel glass mappanel">
+      <canvas id="c2d"></canvas>
+      <div class="hint">Tekerlek: yakınlaştır · sürükle: kaydır · <label><input type="checkbox" id="tgFollow" checked> gemiyi takip et</label></div>
+    </div>
 
-  <footer>
+    <details class="panel glass" open>
+      <summary><h3>AIS anomalileri <span class="small" id="anCount">(şu ana kadar tespit edilen)</span></h3></summary>
+      <div id="anList" class="anlist"></div>
+    </details>
+
+    <details class="panel glass">
+      <summary><h3>Senaryo özeti</h3></summary>
+      <div id="summary" class="summary"></div>
+    </details>
+  </aside>
+
+  <!-- alt: oynatma çubuğu -->
+  <footer class="glass">
     <button id="btnPlay" title="Oynat / durdur (boşluk)">▶</button>
-    <select id="speed" title="Oynatma hızı">
+    <label class="speed"><select id="speed" title="Oynatma hızı">
       <option value="1">1×</option><option value="5">5×</option><option value="20" selected>20×</option>
-      <option value="60">60×</option><option value="120">120×</option>
-    </select>
+      <option value="60">60×</option><option value="120">120×</option><option value="240">240×</option>
+    </select></label>
     <div id="clock" class="clock">–</div>
     <div class="timeline">
       <canvas id="cTimeline"></canvas>
       <input type="range" id="slider" min="0" max="1000" value="0" step="1">
     </div>
-    <div id="progress" class="clock">–</div>
+    <div id="progress" class="clock muted">–</div>
   </footer>
 </div>
 <div id="loading">Yükleniyor…</div>
-<script type="module" src="app.js?v=8"></script>
+<script type="module" src="app.js?v=13"></script>
 </body>
 </html>

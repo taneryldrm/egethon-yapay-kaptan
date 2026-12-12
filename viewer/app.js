@@ -1,5 +1,7 @@
 // Yapay Kaptan görselleştirici: 3D köprüüstü (AR katmanlı) + 2D harita + risk paneli + oynatma.
 // Girdi: runs/<ad>/result.json  (kaptan/sim.py üretir).  Adres: /viewer/?run=/runs/<ad>/result.json
+// GRU ve MLP kaptanları canlıdır: /api/<gru|mlp>/stream (run.py → <aile>_bridge.frames). Adres: /viewer/?scn=final_11&cap=mlp_v2
+// Tankerin tek yetkili durumu modelin 30 sn'lik state'idir; aradaki kareler yalnızca çizim için interpole edilir.
 import * as THREE from 'three';
 import { OrbitControls } from './vendor/OrbitControls.js';
 import { World, shipDims } from './scene3d.js?v=7';
@@ -25,11 +27,11 @@ const S = { data: null, t: 0, t0: 0, t1: 0, playing: false, speed: 20, cam: 'bri
             showAR: true, showLabels: true, showGhost: true, follow: true };
 
 // ---------- yardımcılar ----------
-function bsearch(arr, t) { let lo = 0, hi = arr.length - 1; if (t <= arr[0]) return 0; if (t >= arr[hi]) return hi - 1;
+function bsearch(arr, t) { let lo = 0, hi = arr.length - 1; if (hi < 1 || t <= arr[0]) return 0; if (t >= arr[hi]) return hi - 1;
   while (hi - lo > 1) { const m = (lo + hi) >> 1; if (arr[m] <= t) lo = m; else hi = m; } return lo; }
 const lerp = (a, b, f) => a + (b - a) * f;
 const alerp = (a, b, f) => { let d = ((b - a + 540) % 360) - 180; return (a + d * f + 360) % 360; };
-function riskColor(r) { return r >= 60 ? '#f05252' : r >= 30 ? '#f5c542' : '#31c48d'; }
+function riskColor(r) { return r >= 60 ? '#f87171' : r >= 30 ? '#fbbf24' : '#34d399'; }
 function fmtT(sec) { if (sec == null || !isFinite(sec)) return '–'; const s = Math.abs(sec), m = Math.floor(s / 60), r = Math.round(s % 60);
   return (sec < 0 ? '-' : '') + `${m}:${String(r).padStart(2, '0')}`; }
 function fmtD(m) { if (m == null || !isFinite(m)) return '–'; return m >= 1000 ? (m / 1000).toFixed(2) + ' km' : Math.round(m) + ' m'; }
@@ -53,23 +55,48 @@ function sampleTrack(o, t, maxGap = 40) {
   const f = o.t[j] > o.t[i] ? (t - o.t[i]) / (o.t[j] - o.t[i]) : 0;
   const r = { x: lerp(o.x[i], o.x[j], f), y: lerp(o.y[i], o.y[j], f), heading: alerp(o.heading[i], o.heading[j], f), i, f };
   if (o.sog) r.sog = lerp(o.sog[i], o.sog[j], f);
-  if (o.cpa) { r.cpa = lerp(o.cpa[i], o.cpa[j], f); r.tcpa = lerp(o.tcpa[i], o.tcpa[j], f); }
+  if (o.cpa) { const k = f >= 1 ? j : i;
+    if (o.step) { r.cpa = o.cpa[k]; r.tcpa = o.tcpa[k]; } else { r.cpa = lerp(o.cpa[i], o.cpa[j], f); r.tcpa = lerp(o.tcpa[i], o.tcpa[j], f); } }
   return r;
 }
 function ownAt(t) {
   const o = S.data.own; const i = bsearch(o.t, t), j = Math.min(i + 1, o.t.length - 1);
   const f = o.t[j] > o.t[i] ? Math.min(1, Math.max(0, (t - o.t[i]) / (o.t[j] - o.t[i]))) : 0;
-  const pick = k => (o[k] && o[k].length ? lerp(o[k][i], o[k][j] ?? o[k][i], f) : null);
-  return { i, x: lerp(o.x[i], o.x[j], f), y: lerp(o.y[i], o.y[j], f), heading: alerp(o.heading[i], o.heading[j], f),
+  const kk = f >= 1 ? j : i, live = !!S.data.live;
+  const pick = k => (o[k] && o[k].length ? (live && k !== 'sog' ? o[k][kk] : lerp(o[k][i], o[k][j] ?? o[k][i], f)) : null);
+  return { i, k: kk, x: lerp(o.x[i], o.x[j], f), y: lerp(o.y[i], o.y[j], f), heading: alerp(o.heading[i], o.heading[j], f),
            cog: alerp(o.cog[i], o.cog[j], f), sog: pick('sog'), rot: pick('rot'), s: pick('s'), d: pick('d'),
-           risk: pick('risk'), rc: pick('risk_collision'), rg: pick('risk_grounding'), rs: pick('risk_speed'), rm: pick('risk_maneuver'),
-           intervened: o.intervened && o.intervened.length ? o.intervened[i] : false,
+           risk: pick('risk'), rc: pick('risk_collision'), rg: pick('gost_kara') ?? pick('risk_grounding'), rs: pick('gost_hiz') ?? pick('risk_speed'), rm: pick('gost_manevra') ?? pick('risk_maneuver'), karaM: pick('kara_m'), hizFark: pick('hiz_fark_kn'),
+           intervened: o.intervened && o.intervened.length ? o.intervened[live ? kk : i] : false,
            tgt: o.risk_target ? o.risk_target[i] : null };
 }
 function targetRisk(tr, smp, L) {
   const pad = (L + tr.L) / 2, eff = smp.tcpa > 0 ? smp.cpa : smp.range;
   return 100 * Math.exp(-Math.max(eff - pad, 0) / 150) * Math.exp(-Math.max(smp.tcpa, 0) / 360) * (tr.large ? 1 : 0.4);
 }
+
+// ---------- gövde teması (yalnızca ölçüm/gösterim; gemiyi hareket ettirmez) ----------
+// Gemi = merkezi konumda, boy × en dikdörtgen, baş yönüne döndürülmüş (3B modellerle aynı yerleşim).
+function hullPts(x, y, L, B, hdg) {
+  const a = hdg * D2R, fx = Math.sin(a), fy = Math.cos(a), rx = Math.cos(a), ry = -Math.sin(a), l = L / 2, b = B / 2;
+  return [[x + fx * l + rx * b, y + fy * l + ry * b], [x + fx * l - rx * b, y + fy * l - ry * b],
+          [x - fx * l - rx * b, y - fy * l - ry * b], [x - fx * l + rx * b, y - fy * l + ry * b]];
+}
+function segDist(p, a, b) { const dx = b[0] - a[0], dy = b[1] - a[1], q = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy || 1)));
+  return Math.hypot(p[0] - a[0] - q * dx, p[1] - a[1] - q * dy); }
+function hullGap(A, B) {                     // 0 = gövdeler çakışıyor (SAT), aksi halde en kısa boşluk (m)
+  let sep = false;
+  for (const P of [A, B]) for (let i = 0; i < 4 && !sep; i++) {
+    const a = P[i], b = P[(i + 1) % 4], nx = b[1] - a[1], ny = a[0] - b[0];
+    const pr = Q => Q.map(v => v[0] * nx + v[1] * ny), pa = pr(A), pb = pr(B);
+    if (Math.max(...pa) < Math.min(...pb) || Math.max(...pb) < Math.min(...pa)) sep = true;
+  }
+  if (!sep) return 0;
+  let d = Infinity;
+  for (const [P, Q] of [[A, B], [B, A]]) for (const v of P) for (let i = 0; i < 4; i++) d = Math.min(d, segDist(v, Q[i], Q[(i + 1) % 4]));
+  return d;
+}
+const RESMI_CARPISMA_M = 50;                 // teslim/kontrol.py: 30 sn adımında merkezler arası < 50 m
 
 // ---------- 3D ----------
 const canvas3 = $('c3d'); canvas3.tabIndex = 0; canvas3.addEventListener('pointerdown', () => canvas3.focus());
@@ -168,19 +195,21 @@ function buildWorld() {
   world.add(S.ghostMesh);
   // trafik
   S.tmesh = new Map(); S.rings = new Map(); S.wakes = new Map();
-  for (const tr of D.traffic) {
-    const small = !tr.large;
-    const m = W3.makeShip(Math.max(tr.L, 8), Math.max(tr.B, 3), tr.ship_type, small ? 'small' : 'ship');
-    m.visible = false; world.add(m); S.tmesh.set(tr.id, m);
-    const wk = W3.makeWake(); wk.visible = false; world.add(wk); S.wakes.set(tr.id, wk);
-    const r = makeRing('#f05252'); r.visible = false; world.add(r); S.rings.set(tr.id, r);
-  }
+  for (const tr of D.traffic) addTrafficMesh(tr);
   // CPA çizgisi
   S.cpaLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()]),
     new THREE.LineDashedMaterial({ color: '#ff4d4d', dashSize: 25, gapSize: 15 }));
   S.cpaLine.visible = false; world.add(S.cpaLine);
   S.cpaDot = new THREE.Mesh(new THREE.SphereGeometry(8, 16, 8), new THREE.MeshBasicMaterial({ color: '#ff4d4d' }));
   S.cpaDot.visible = false; world.add(S.cpaDot);
+}
+
+function addTrafficMesh(tr) {
+  const small = !tr.large;
+  const m = W3.makeShip(Math.max(tr.L, 8), Math.max(tr.B, 3), tr.ship_type, small ? 'small' : 'ship');
+  m.visible = false; world.add(m); S.tmesh.set(tr.id, m);
+  const wk = W3.makeWake(); wk.visible = false; world.add(wk); S.wakes.set(tr.id, wk);
+  const r = makeRing('#f05252'); r.visible = false; world.add(r); S.rings.set(tr.id, r);
 }
 
 // ---------- kamera ----------
@@ -288,8 +317,7 @@ function drawTimeline() {
   if (ct.width !== w * dpr) { ct.width = w * dpr; ct.height = h * dpr; }
   gt.setTransform(dpr, 0, 0, dpr, 0, 0); gt.clearRect(0, 0, w, h);
   const o = S.data.own, n = o.t.length, X = t => (t - S.t0) / (S.t1 - S.t0) * w;
-  gt.fillStyle = '#101a2d'; gt.fillRect(0, 0, w, h);
-  for (let i = 0; i < n - 1; i++) { const r = o.risk[i]; gt.fillStyle = riskColor(r); gt.globalAlpha = 0.85;
+    for (let i = 0; i < n - 1; i++) { const r = o.risk[i]; gt.fillStyle = riskColor(r); gt.globalAlpha = o.t[i] <= S.t ? 0.95 : 0.4;
     const bh = Math.max(2, r / 100 * (h - 6)); gt.fillRect(X(o.t[i]), h - bh, Math.max(1, X(o.t[i + 1]) - X(o.t[i])), bh); }
   gt.globalAlpha = 1;
   for (const e of S.data.events || []) { gt.fillStyle = e.kind === 'large' ? '#ff4d4d' : '#ffd166'; gt.fillRect(X(e.t) - 1, 0, 2, 8); }
@@ -297,8 +325,9 @@ function drawTimeline() {
   for (const b of S.data.chart.bridges || []) { /* köprü geçiş zamanları */
     const bx = toX(b.lon), by = toY(b.lat); let best = 0, bd = 1e12;
     for (let i = 0; i < n; i += 5) { const d = (o.x[i] - bx) ** 2 + (o.y[i] - by) ** 2; if (d < bd) { bd = d; best = i; } }
-    if (bd < 1500 ** 2) { gt.fillStyle = '#9fb3d1'; gt.font = '10px sans-serif'; gt.fillRect(X(o.t[best]), 0, 1, h); gt.fillText(b.name.split(' ')[0] + (b.name.includes('Temmuz') ? ' Temmuz' : ''), X(o.t[best]) + 3, 18); }
+    if (bd < 1500 ** 2) { gt.fillStyle = 'rgba(169,182,200,.55)'; gt.fillRect(X(o.t[best]), 0, 1, h); gt.fillStyle = '#a9b6c8'; gt.font = '10px -apple-system, Inter, sans-serif'; gt.fillText(b.name.split(' ')[0] + (b.name.includes('Temmuz') ? ' Temmuz' : ''), X(o.t[best]) + 4, 10); }
   }
+  if (S.data.live && S.live && !S.live.done) { gt.fillStyle = 'rgba(167,139,250,.12)'; gt.fillRect(X(S.live.tAvail), 0, w, h); }
   gt.fillStyle = '#fff'; gt.fillRect(X(S.t) - 1, 0, 2, h);
 }
 
@@ -307,18 +336,25 @@ function setBar(id, v) { const b = $('b' + id), e = $('v' + id); b.style.width =
 function updatePanels(own, tg) {
   $('hSog').textContent = own.sog.toFixed(1); $('hHdg').textContent = Math.round(own.heading).toString().padStart(3, '0');
   $('hRot').textContent = (own.rot >= 0 ? '+' : '') + own.rot.toFixed(1); $('hCog').textContent = Math.round(own.cog).toString().padStart(3, '0');
-  const r = own.risk ?? 0; const rv = $('riskVal'); rv.textContent = Math.round(r); rv.style.background = riskColor(r); rv.style.color = r >= 30 && r < 60 ? '#1b1300' : '#fff';
-  $('riskLvl').textContent = r >= 60 ? 'YÜKSEK' : r >= 30 ? 'ORTA' : 'DÜŞÜK'; $('riskLvl').style.color = riskColor(r);
+  const r = own.risk ?? 0; $('riskVal').textContent = Math.round(r); $('hHdgBig').textContent = $('hHdg').textContent + '°';
+  const arc = $('riskArc'), C = 2 * Math.PI * 36; arc.style.strokeDasharray = `${C * Math.min(100, r) / 100} ${C}`; arc.style.stroke = riskColor(r); arc.style.opacity = r < 0.5 ? 0 : 1;
+  $('riskLvl').textContent = (r >= 60 ? 'YÜKSEK' : r >= 30 ? 'ORTA' : 'DÜŞÜK') + ' RİSK'; $('riskLvl').style.color = riskColor(r);
   const top = tg[0];
   $('riskTgt').textContent = top && top.r >= 15 ? (top.s.tcpa > 0
       ? `Ana etken: #${top.tr.id} (${SHIP_TYPES(top.tr.ship_type)}), CPA ${fmtD(top.s.cpa)}, TCPA ${fmtT(top.s.tcpa)}`
       : `Ana etken: #${top.tr.id} (${SHIP_TYPES(top.tr.ship_type)}), ${fmtD(top.s.range)} yakında, uzaklaşıyor`) : 'Yakın tehlike yok';
-  setBar('Col', own.rc ?? 0); setBar('Gnd', own.rg ?? 0); setBar('Spd', own.rs ?? 0); setBar('Man', own.rm ?? 0);
+  if (S.data.live) updateGru(own, tg);
+  else { setBar('Col', own.rc ?? 0); setBar('Gnd', own.rg ?? 0); setBar('Spd', own.rs ?? 0); setBar('Man', own.rm ?? 0); }
+  for (const [id, txt] of S.data.live ? [['Col', ''], ['Gnd', ''], ['Spd', ''], ['Man', '']] : [
+      ['Col', top ? (top.s.tcpa > 0 ? `CPA ${fmtD(top.s.cpa)}` : `${fmtD(top.s.range)} · uzaklaşıyor`) : '–'],
+      ['Gnd', own.karaM != null ? `karaya ${fmtD(own.karaM)}` : ''],
+      ['Spd', own.hizFark != null ? `${own.hizFark >= 0 ? '+' : '−'}${Math.abs(own.hizFark).toFixed(1)} kn` : ''],
+      ['Man', own.rot != null ? `${Math.abs(own.rot).toFixed(1)}°/dk` : '']]) { const u = $('u' + id); if (u) u.textContent = txt; }
   const tb = $('tgtTable').querySelector('tbody'); tb.innerHTML = '';
   for (const { tr, s, r } of tg.slice(0, 7)) {
     const brg = ((Math.atan2(s.x - own.x, s.y - own.y) / D2R - own.heading) + 720) % 360;
     const row = document.createElement('tr'); row.className = r >= 60 ? 'r' : r >= 30 ? 'y' : '';
-    row.innerHTML = `<td>#${tr.id}</td><td>${SHIP_TYPES(tr.ship_type)} ${Math.round(tr.L)}m</td><td>${fmtD(s.range)}</td><td>${Math.round(brg)}°</td><td>${s.tcpa > 0 ? fmtD(s.cpa) : '–'}</td><td>${s.tcpa > 0 ? fmtT(s.tcpa) : 'uzaklaşıyor'}</td>`;
+    row.innerHTML = `<td class="id"><i></i>#${tr.id}</td><td class="m">${SHIP_TYPES(tr.ship_type)} ${Math.round(tr.L)}m · ${fmtD(s.range)}</td><td class="m">${Math.round(brg)}°</td><td class="rt"><span class="pill">${s.tcpa > 0 ? fmtD(s.cpa) + ' · ' + fmtT(s.tcpa) : 'uzaklaşıyor'}</span></td>`;
     tb.appendChild(row);
   }
   $('safetyBadge').classList.toggle('hidden', !own.intervened);
@@ -327,7 +363,7 @@ function updatePanels(own, tg) {
   if (!tape.dataset.built) { let h = ''; for (let k = -1; k < 3; k++) for (let a = 0; a < 360; a += 10) {
       const lab = a % 90 === 0 ? ['K', 'D', 'G', 'B'][a / 90] : String(a).padStart(3, '0'); h += `<span class="${a % 90 === 0 ? 'c' : ''}">${lab}</span>`; }
     tape.innerHTML = h; tape.dataset.built = 1; }
-  tape.style.left = (210 - (hd / 10 + 36) * 30 - 15) + 'px';
+  tape.style.left = ($('compass').clientWidth / 2 - (hd / 10 + 36) * 30 - 15) + 'px';
   $('clock').textContent = S.t0 < 1e9 ? `T${S.t < 0 ? '−' : '+'}${fmtT(S.t)}` : `${local(S.t)} TSİ`;
   updateAnomalies();
   const el = S.t - S.t0, tot = S.t1 - S.t0;
@@ -348,6 +384,7 @@ function updateAnomalies() {
   }
 }
 function buildSummary() {
+  if (S.data.live) return buildLiveSummary();
   const m = S.data.metrics, el = $('summary'); const rows = [
     ['Kaptan', S.data.meta.captain], ['Gemi', `${S.data.meta.own_ship.length} × ${S.data.meta.own_ship.beam} m, T=${S.data.meta.own_ship.draft} m`],
     ['Geçiş süresi', m.duration_min.toFixed(1) + ' dk'],
@@ -367,9 +404,12 @@ function buildSummary() {
 const labelsDiv = $('labels'); const labelPool = [];
 function frame(now) {
   requestAnimationFrame(frame);
-  if (!S.data) return;
+  if (!S.data || !S.data.own.t.length) { S.lastNow = now; return; }
   const dt = S.lastNow ? (now - S.lastNow) / 1000 : 0; S.lastNow = now;
-  if (S.playing) { S.t = Math.min(S.t1, S.t + dt * S.speed); if (S.t >= S.t1) { S.playing = false; $('btnPlay').textContent = '▶'; } }
+  if (S.playing) S.t = Math.min(S.t1, S.t + dt * S.speed);
+  const LV = S.data.live && S.live && S.live.gen === S.data.gen ? S.live : null;
+  if (LV) { LV.waiting = S.t > LV.tAvail && !LV.done && !LV.err; if (S.t > LV.tAvail) S.t = LV.tAvail; }
+  if (S.playing && S.t >= S.t1 && (!S.data.live || (LV && LV.done))) setPlay(false);
   $('slider').value = Math.round((S.t - S.t0) / (S.t1 - S.t0) * 1000);
   const own = ownAt(S.t), L = S.data.meta.own_ship.length;
   placeShip(S.ownMesh, own.x, own.y, own.heading);
@@ -407,6 +447,12 @@ function frame(now) {
     S.cpaDot.position.copy(W(ox, oy, 6)); S.cpaDot.visible = true;
   } else { S.cpaLine.visible = false; S.cpaDot.visible = false; }
   if (S.planLine) S.planLine.visible = S.showAR;
+  if (S.data.live) {
+    const sh = S.data.meta.own_ship, oh = hullPts(own.x, own.y, sh.length, sh.beam, own.heading); let hit = null;
+    for (const c of tg) if (c.s.range < (sh.length + c.tr.L) / 2 + 20 && hullGap(oh, hullPts(c.s.x, c.s.y, c.tr.L, c.tr.B, c.s.heading)) === 0) { hit = c; break; }
+    $('contactBadge').classList.toggle('hidden', !hit);
+    if (hit) $('contactBadge').textContent = `ÇARPIŞMA · GÖVDE TEMASI · #${hit.tr.id} (${Math.round(hit.tr.L)} m) · merkezler ${fmtD(hit.s.range)}`;
+  } else $('contactBadge').classList.add('hidden');
   updateCamera(own);
   W3.update(Math.min(dt, 0.1), camera);
   renderer.render(scene, camera);
@@ -477,15 +523,260 @@ $('tgGhost').onchange = e => S.showGhost = e.target.checked;
 $('tgFollow').onchange = e => S.follow = e.target.checked;
 $('tod').onchange = e => W3.setPreset(e.target.value);
 
-async function loadRun(url) {
+// ---------- kaptan (model) seçici ----------
+// Kayıt kaptanları (teslim / eski / catboost): runs/<senaryo>__<etiket>/result.json oynatılır.
+// GRU kaptanları (gru_v1 / gru_v2): /api/gru/stream ile gru_bridge.frames() canlı çalışır; her satır bir 30 sn adımı.
+// MLP kaptanları (mlp_v1 / mlp_v2) aynı yoldan: /api/mlp/stream → mlp_bridge.frames().
+let RUNS = [], GEN = 0;
+const LIVE_SIDS = { gru: new Set(), mlp: new Set() };
+const GRU_KEYS = { gru_v1: { fam: 'gru', model: 'v1' }, gru_v2: { fam: 'gru', model: 'v2' },
+                   gru_v1g: { fam: 'gru', model: 'v1g' }, gru_v2g: { fam: 'gru', model: 'v2g' },   // + gövde koruması (kaptan/gru_govde)
+                   mlp_v1: { fam: 'mlp', model: 'v1' }, mlp_v2: { fam: 'mlp', model: 'v2' } };
+const isGru = k => Object.prototype.hasOwnProperty.call(GRU_KEYS, k);
+const liveName = (fam, model) => `${fam.toUpperCase()} ${model.slice(0, 2).toUpperCase()}${model.endsWith('g') ? ' + gövde koruması' : ''}`;
+const runInfo = p => { const m = /\/runs\/(.+)__([^/]+)\/result\.json$/.exec(p || ''); return m ? { sid: m[1], k: m[2] } : null; };
+const pathOf = (sid, k) => `/runs/${sid}__${k}/result.json`;
+const capOK = (sid, k) => isGru(k) ? LIVE_SIDS[GRU_KEYS[k].fam].has(sid) : RUNS.some(r => r.path === pathOf(sid, k));
+const wrapD = a => ((a + 540) % 360) - 180;
+function setPlay(p) { S.playing = p; $('btnPlay').textContent = p ? '❚❚' : '▶'; }
+function setGruStatus(txt, cls) { const e = $('gStatus'); e.textContent = txt; e.className = 'small ' + (cls || ''); }
+
+const BAR_LIVE = { Col: ['Sağ trafik', 'Model girdisi: sancaktaki en riskli hedefin riski (0–1 × 100)'],
+  Gnd: ['Sol trafik', 'Model girdisi: iskeledeki en riskli hedefin riski (0–1 × 100)'],
+  Spd: ['Rota düzelt.', 'Ham model rotası ile uygulanan rota farkı / azami dönüş (%)'],
+  Man: ['Hız düzelt.', 'Ham model hızı ile uygulanan hız farkı / azami hız değişimi (%)'] };
+function updateCapSwitch() {
+  document.querySelectorAll('#capSwitch button[data-k]').forEach(b => {
+    b.classList.toggle('on', b.dataset.k === S.cap);
+    b.disabled = !S.sid || !capOK(S.sid, b.dataset.k);
+    b.title = b.disabled ? 'Bu senaryo için bu kaptan yok' : isGru(b.dataset.k) ? `Eğitilmiş ${b.textContent}: her 30 sn karar verir (canlı model)` : 'Kayıtlı koşuyu oynat';
+  });
+  const live = isGru(S.cap);
+  $('gruPanel').classList.toggle('hidden', !live);
+  for (const k of Object.keys(BAR_LIVE)) {
+    const l = $('l' + k), bar = l.parentElement;
+    if (l.dataset.orig == null) { l.dataset.orig = l.textContent; bar.dataset.orig = bar.title || ''; }
+    l.textContent = live ? BAR_LIVE[k][0] : l.dataset.orig; bar.title = live ? BAR_LIVE[k][1] : bar.dataset.orig;
+  }
+}
+document.querySelectorAll('#capSwitch button[data-k]').forEach(b => b.onclick = () => {
+  if (!S.sid || b.dataset.k === S.cap || b.disabled) return;
+  const keep = S.data && S.data.own.t.length ? S.t - S.t0 : null, play = S.playing;
+  setPlay(false); openRun(S.sid, b.dataset.k, keep, play);
+});
+
+function stopLive() { GEN++; if (S.live && S.live.ctrl) S.live.ctrl.abort(); S.live = null; }
+
+async function openRun(sid, k, keepT = null, play = false) {
+  S.sid = sid; S.cap = k; $('runSelect').value = sid;
+  history.replaceState(null, '', `?scn=${encodeURIComponent(sid)}&cap=${encodeURIComponent(k)}`);
+  updateCapSwitch();
+  if (isGru(k)) return loadGru(sid, GRU_KEYS[k], keepT, play);
+  stopLive();
+  const gen = GEN;
+  await loadRun(pathOf(sid, k), gen);
+  if (gen !== GEN) return;
+  if (keepT != null) S.t = Math.min(S.t1, S.t0 + keepT);
+  setPlay(play);
+}
+
+async function loadRun(url, gen = GEN) {
   $('loading').classList.remove('hidden'); $('loading').textContent = 'Yükleniyor… ' + url;
   const D = await (await fetch(url)).json();
+  if (gen !== GEN) return;                      // bu arada başka koşu seçildi
   prepTrack(D.own); if (D.ghost) prepTrack(D.ghost); D.traffic.forEach(prepTrack);
+  D.live = false;
   S.data = D; S.t0 = D.own.t[0]; S.t1 = D.own.t[D.own.t.length - 1]; S.t = S.t0;
   map.scale = 0.06; S.follow = true; $('tgFollow').checked = true;
   buildWorld(); buildSummary(); resize();
   $('loading').classList.add('hidden');
   document.title = `Yapay Kaptan – ${D.meta.scenario}`;
+  S.runPath = url; updateCapSwitch();
+}
+
+// ---------- canlı model akışı (GRU / MLP) ----------
+async function readStream(url, gen, ctrl, onObj) {
+  const res = await fetch(url, { signal: ctrl.signal, cache: 'no-store' });
+  if (!res.ok) throw new Error(`Sunucu yanıtı HTTP ${res.status}`);
+  const rd = res.body.getReader(), dec = new TextDecoder(); let buf = '';
+  for (;;) {
+    const { value, done } = await rd.read();
+    if (gen !== GEN) { ctrl.abort(); return; }    // eski akış sahneye yazmaz
+    if (done) break;
+    buf += dec.decode(value, { stream: true });
+    let k;
+    while ((k = buf.indexOf('\n')) >= 0) {        // JSON'u yalnızca satır tamamlanınca ayrıştır
+      const line = buf.slice(0, k); buf = buf.slice(k + 1);
+      if (line.trim()) onObj(JSON.parse(line));
+      if (gen !== GEN) return;
+    }
+  }
+  buf += dec.decode();
+  if (buf.trim()) onObj(JSON.parse(buf));
+}
+
+async function loadGru(sid, spec, keepT = null, play = false) {
+  stopLive();
+  const gen = GEN, ctrl = new AbortController(), { fam, model } = spec, name = liveName(fam, model);
+  setPlay(false);
+  S.live = { gen, ctrl, fam, model, name, meta: null, done: false, arrived: false, err: null, tAvail: 0, frames: [], tmap: new Map(),
+             nSafety: 0, nLimit: 0, cumSafety: [], cumLimit: [], nHull: 0, nResmi: 0, cumHull: [], cumResmi: [], nColl: 0, cumColl: [], nGuard: 0, cumGuard: [], contactEv: [], seek: keepT, play, waiting: false,
+             minNear: Infinity, minNearId: null, minNearT: null };
+  $('loading').classList.remove('hidden'); $('loading').textContent = `${name} · ${sid}: model başlatılıyor…`;
+  $('gErr').classList.add('hidden'); $('gFam').textContent = fam.toUpperCase(); setGruStatus('bağlanıyor…', 'wait');
+  try {
+    const cr = await fetch(`/api/${fam}/context?scenario=${encodeURIComponent(sid)}`, { cache: 'no-store' });
+    const ctx = await cr.json();
+    if (gen !== GEN) return;
+    if (!cr.ok || ctx.type === 'error') throw new Error(ctx.message || ctx.error || `HTTP ${cr.status}`);
+    await readStream(`/api/${fam}/stream?scenario=${encodeURIComponent(sid)}&model=${model}`, gen, ctrl, o => onGru(o, ctx, gen));
+    if (gen !== GEN) return;
+    if (!S.live.done) throw new Error('Model akışı tamamlanmadan kesildi');
+  } catch (e) {
+    if (gen !== GEN || e.name === 'AbortError') return;
+    gruError(e.message || String(e));
+  }
+}
+
+function gruError(msg) {
+  const L = S.live; if (L) L.err = msg;
+  const nm = L ? L.name : 'Model';
+  setPlay(false); console.error(nm, msg);
+  $('gErr').textContent = `${nm} modeli çalıştırılamadı:\n${msg}\nBaşka bir kaptana geçilmedi.`; $('gErr').classList.remove('hidden');
+  setGruStatus('HATA', 'err');
+  if (!S.data || !S.data.live || !L || S.data.gen !== L.gen || !S.data.own.t.length) {
+    $('loading').classList.remove('hidden'); $('loading').textContent = `${nm} modeli çalıştırılamadı: ${msg} (başka kaptana geçilmedi)`;
+  }
+}
+
+function onGru(obj, ctx, gen) {
+  if (gen !== GEN) return;
+  const L = S.live;
+  if (obj.type === 'error') throw new Error(obj.message);
+  if (obj.type === 'meta') {
+    L.meta = obj;
+    const sh = obj.ship;
+    S.data = { live: true, gen,
+      meta: { scenario: obj.scenario, captain: `${L.name} (canlı model)`, dt: obj.dt,
+              own_ship: { length: sh.length_m, beam: sh.beam_m, draft: sh.draft_m } },
+      own: { t: [], lat: [], lon: [], x: [], y: [], cog: [], heading: [], sog: [], rot: [], s: [], d: [], risk: [], intervened: [] },
+      traffic: [], chart: ctx.chart || {}, anomalies: ctx.anomalies || [], events: [],
+      ghost: ctx.ghost ? prepTrack(ctx.ghost) : null };
+    S.t0 = 0; S.t1 = obj.max_sure_sn; S.t = 0;
+    map.scale = 0.06; S.follow = true; $('tgFollow').checked = true;
+    buildWorld(); buildSummary(); resize();
+    document.title = `Yapay Kaptan – ${obj.scenario} · ${L.name}`;
+    S.runPath = null; $('loading').classList.add('hidden');
+    return;
+  }
+  if (obj.type === 'frame') { ingestFrame(obj); return; }
+  if (obj.type === 'end') {
+    L.done = true; S.t1 = L.tAvail;
+    if (L.seek != null) { S.t = Math.min(L.seek, L.tAvail); L.seek = null; setPlay(L.play); }
+    buildSummary();
+  }
+}
+
+// Modelin 30 sn'lik durumu tankerin tek yetkili konumudur: burada hiçbir hareket hesabı yapılmaz.
+function ingestFrame(fr) {
+  const L = S.live, D = S.data, o = D.own, st = fr.state, dec = fr.decision, t = fr.elapsed_s;
+  const prev = L.frames.length ? L.frames[L.frames.length - 1].decision : null, dd = dec || prev || {};
+  const n = o.t.length;
+  o.t.push(t); o.lat.push(st.lat); o.lon.push(st.lon); o.x.push(toX(st.lon)); o.y.push(toY(st.lat));
+  o.cog.push(st.cog); o.heading.push(st.cog); o.sog.push(st.sog);
+  o.rot.push(dec ? wrapD(dec.final_cog - st.cog) / (fr.dt / 60) : 0);   // gösterim: bu adımdaki dönüş, °/dk
+  o.s.push(dd.s_m ?? 0); o.d.push(dd.e_m ?? 0);
+  o.risk.push(100 * Math.max(dd.right_risk ?? 0, dd.left_risk ?? 0));
+  o.intervened.push(!!(fr.ui && fr.ui.safety));
+  if (fr.ui) { L.nSafety += fr.ui.safety ? 1 : 0; L.nLimit += fr.ui.limit ? 1 : 0; }
+  L.cumSafety.push(L.nSafety); L.cumLimit.push(L.nLimit);
+  let near = Infinity, nearId = null; const sh = D.meta.own_ship, contacts = [];
+  const ownHull = hullPts(o.x[n], o.y[n], sh.length, sh.beam, st.cog);
+  for (const g of fr.traffic) {
+    let tr = L.tmap.get(g.track_id);
+    if (!tr) {                                    // AIS boyutu yoksa görüntüleyicinin mevcut varsayılanları
+      const stp = g.ship_type, merchant = stp != null && stp >= 60 && stp < 90;
+      const Lm = g.length_m > 0 ? g.length_m : (merchant ? 100 : 30);
+      const B = g.beam_m > 0 ? g.beam_m : (merchant ? 16 : Math.max(Lm / 6.5, 8));
+      tr = { id: g.track_id, L: Lm, B, ship_type: stp, large: Lm >= 50, step: true,
+             t: [], x: [], y: [], lat: [], lon: [], heading: [], sog: [], cpa: [], tcpa: [] };
+      L.tmap.set(g.track_id, tr); D.traffic.push(tr); addTrafficMesh(tr);
+    }
+    const x = toX(g.lon), y = toY(g.lat);
+    tr.t.push(t); tr.x.push(x); tr.y.push(y); tr.lat.push(g.lat); tr.lon.push(g.lon);
+    tr.heading.push(g.heading != null && g.heading >= 0 && g.heading < 360 ? g.heading : g.cog);
+    tr.sog.push(g.sog); tr.cpa.push(g.cpa_nm * 1852); tr.tcpa.push(g.tcpa_sn);
+    const dm = Math.hypot(x - o.x[n], y - o.y[n]); if (dm < near) { near = dm; nearId = g.track_id; }
+    if (dm < (sh.length + tr.L) / 2 + 60) { const gap = hullGap(ownHull, hullPts(x, y, tr.L, tr.B, tr.heading[tr.heading.length - 1]));
+      if (gap === 0 || dm < RESMI_CARPISMA_M) contacts.push({ id: g.track_id, gap, m: dm, L: tr.L }); }
+  }
+  fr.contacts = contacts;
+  const hull = contacts.some(c => c.gap === 0), resmi = contacts.some(c => c.m < RESMI_CARPISMA_M);
+  L.nHull += hull ? 1 : 0; L.nResmi += resmi ? 1 : 0; L.cumHull.push(L.nHull); L.cumResmi.push(L.nResmi);
+  L.nColl += hull || resmi ? 1 : 0; L.cumColl.push(L.nColl);            // çarpışma = gövde teması veya merkez < 50 m
+  L.nGuard += fr.ui && fr.ui.hull ? 1 : 0; L.cumGuard.push(L.nGuard);
+  if (hull || resmi) { const c = contacts[0]; L.contactEv.push({ t, id: c.id, m: c.m, hull, resmi });
+    D.events.push({ t, kind: 'large', track_id: c.id, min_hull_m: 0 }); }
+  fr.near = { m: near, id: nearId };
+  if (near < L.minNear) { L.minNear = near; L.minNearId = nearId; L.minNearT = t; }
+  L.frames.push(fr); L.tAvail = t;
+  if (fr.done) L.arrived = fr.arrived;
+  if (L.seek != null) { if (t >= L.seek) { S.t = L.seek; L.seek = null; setPlay(L.play); } }
+  else if (L.play) { L.play = false; setPlay(true); }
+}
+
+function updateGru(own, tg) {
+  const L = S.live; if (!L || !L.meta) return;
+  const k = Math.min(own.k, L.frames.length - 1), fr = L.frames[k]; if (!fr) return;
+  const dec = fr.decision, st = fr.state, fz = L.meta.fizik;
+  const dd = dec || (k > 0 ? L.frames[k - 1].decision : null) || {};
+  $('gModel').textContent = `${L.name}${L.fam === 'mlp' && L.model === 'v2' ? ' (varsayılan)' : ''}`;
+  $('gTime').textContent = `T+${fmtT(S.t)} · adım ${st.t}`;
+  $('gNow').textContent = `${own.sog.toFixed(2)} kn · ${own.cog.toFixed(1).padStart(5, '0')}°`;
+  $('gRaw').textContent = dec ? `${dec.model_sog.toFixed(2)} kn · ${(((dec.model_cog % 360) + 360) % 360).toFixed(1)}°` : '— (son durum)';
+  $('gCmd').innerHTML = dec ? `${dec.final_sog.toFixed(2)} kn · ${dec.final_cog.toFixed(1)}°` +
+      (fr.ui && fr.ui.safety ? '<i class="tag s">güvenlik</i>' : '') + (fr.ui && fr.ui.hull ? '<i class="tag s">gövde koruması</i>' : '') +
+      (fr.ui && fr.ui.limit ? '<i class="tag l">fizik sınırı</i>' : '')
+    : (fr.arrived ? 'çıkışa ulaştı (41,22° K)' : 'süre doldu');
+  const nr = tg.reduce((b, c) => (!b || c.s.range < b.s.range ? c : b), null);
+  $('gNear').textContent = nr ? `#${nr.tr.id} · ${fmtD(nr.s.range)}` : '2 nm içinde gemi yok';
+  let cp = null; for (const g of fr.traffic) if (g.tcpa_sn > 0 && (!cp || g.cpa_nm < cp.cpa_nm)) cp = g;
+  $('gCpa').textContent = cp ? `#${cp.track_id} · ${cp.cpa_nm.toFixed(2)} nm (${fmtD(cp.cpa_nm * 1852)}) · ${fmtT(cp.tcpa_sn)}` : (fr.traffic.length ? 'yaklaşan gemi yok' : '–');
+  $('gRisk').textContent = `${(dd.right_risk ?? 0).toFixed(2)} · ${(dd.left_risk ?? 0).toFixed(2)}`;
+  $('gSafe').innerHTML = `${L.cumSafety[k]} kez / ${k + 1} adım` + (fr.ui && fr.ui.safety ? '<i class="tag s">ŞİMDİ</i>' : '') +
+    `<br><span style="color:var(--muted)">fizik sınırı ${L.cumLimit[k]} kez</span>`;
+  const fc = (fr.contacts || []).find(c => c.gap === 0), fo = (fr.contacts || []).find(c => c.m < RESMI_CARPISMA_M);
+  $('gResmi').innerHTML = `${L.cumColl[k]} adım` + (fc || fo ? `<i class="tag x">#${(fc || fo).id} ŞİMDİ</i>` : '') +
+    `<br><span style="color:var(--muted)">gövde teması ${L.cumHull[k]} · merkez &lt;50 m ${L.cumResmi[k]}</span>` +
+    (L.done && L.nColl ? `<br><span style="color:var(--muted)">koşu toplamı ${L.nColl} adım</span>` : '');
+  $('gHull').innerHTML = L.model.endsWith('g') ? `${L.cumGuard[k]} kez` + (fr.ui && fr.ui.hull ? '<i class="tag s">ŞİMDİ</i>' : '') : 'kapalı';
+  setBar('Col', 100 * (dd.right_risk ?? 0)); setBar('Gnd', 100 * (dd.left_risk ?? 0));
+  setBar('Spd', dec ? 100 * Math.abs(wrapD(dec.final_cog - dec.model_cog)) / fz.rota_degisim_max_derece : 0);
+  setBar('Man', dec ? 100 * Math.abs(dec.final_sog - dec.model_sog) / fz.hiz_degisim_max_kn : 0);
+  if (L.err) setGruStatus('HATA', 'err');
+  else if (L.done && S.t >= L.tAvail) setGruStatus(L.arrived ? 'son durum · çıkışa ulaştı' : 'son durum · süre doldu', 'ok');
+  else if (L.waiting) setGruStatus('model hesaplıyor…', 'wait');
+  else setGruStatus(L.done ? `${L.frames.length} adım hazır` : `akış sürüyor · ${L.frames.length} adım`, L.done ? 'ok' : 'wait');
+}
+
+function buildLiveSummary() {
+  const L = S.live, D = S.data, el = $('summary'), sh = D.meta.own_ship;
+  const rows = [['Kaptan', D.meta.captain], ['Gemi', `${sh.length} × ${sh.beam} m, T=${sh.draft} m`], ['Karar periyodu', `${D.meta.dt} sn`]];
+  if (L && L.done) rows.push(
+    ['Sonuç', L.arrived ? 'çıkışa ulaştı' : 'çıkışa ulaşamadı'], ['Geçiş süresi', (L.tAvail / 60).toFixed(1) + ' dk'],
+    ['Model adımı (satır)', String(L.frames.length)], ['Güvenlik müdahalesi', `${L.nSafety} adım`], ['Fizik sınırı', `${L.nLimit} adım`],
+    ['En yakın gemi (merkez, 30 sn)', isFinite(L.minNear) ? `${fmtD(L.minNear)} · #${L.minNearId}` : '–'],
+    ['Çarpışma (gövde teması veya merkez < 50 m)', `${L.nColl} adım`], ['· gövde teması', `${L.nHull} adım`], ['· merkez < 50 m (resmi kural)', `${L.nResmi} adım`],
+    ['Gövde koruması müdahalesi', L.model.endsWith('g') ? `${L.nGuard} adım` : 'kapalı']);
+  else rows.push(['Durum', 'model akışı sürüyor…']);
+  el.innerHTML = rows.map(([k, v]) => `<span class="k">${k}</span><span>${v}</span>`).join('');
+  if (L && L.done) for (const e of L.contactEv.filter((e, i, a) => !i || a[i - 1].id !== e.id || e.t - a[i - 1].t > 30)) {
+    const d = document.createElement('div'); d.className = 'ev'; d.style.color = 'var(--red)';
+    d.textContent = `⚠ ${fmtT(e.t)} · ÇARPIŞMA: ${e.hull ? 'gövde teması' : ''}${e.hull && e.resmi ? ' + ' : ''}${e.resmi ? 'resmi çarpışma' : ''} · #${e.id} · merkezler ${fmtD(e.m)}`;
+    d.onclick = () => { S.t = Math.max(S.t0, e.t - 60); setPlay(false); }; el.appendChild(d); }
+  if (L && L.done && L.minNearT != null) { const d = document.createElement('div'); d.className = 'ev';
+    d.textContent = `⚠ ${fmtT(L.minNearT)} · en yakın geçiş #${L.minNearId} · ${fmtD(L.minNear)}`;
+    d.onclick = () => { S.t = Math.max(S.t0, L.minNearT - 60); setPlay(false); }; el.appendChild(d); }
 }
 
 async function init() {
@@ -497,14 +788,34 @@ async function init() {
   W3.setPreset(params.get('tod') || 'gun'); $('tod').value = params.get('tod') || 'gun';
   let runs = [];
   try { runs = await (await fetch('/runs/index.json', { cache: 'no-store' })).json(); } catch (e) { }
+  for (const fam of Object.keys(LIVE_SIDS)) {
+    try { const g = await (await fetch(`/api/${fam}/scenarios`, { cache: 'no-store' })).json(); LIVE_SIDS[fam] = new Set(g.scenarios || []); }
+    catch (e) { console.error(`${fam.toUpperCase()} senaryo listesi alınamadı (run.py --serve ile açın)`, e); }
+  }
+  // Kayıt kaptanları: yalnızca ana kaptanların (teslim / eski / catboost) kayıtları; eski denemeler gizli
+  const ANA = [...document.querySelectorAll('#capSwitch button[data-k]')].map(b => b.dataset.k).filter(k => !isGru(k));
+  RUNS = runs.filter(r => { const i = runInfo(r.path); return i && ANA.includes(i.k); });
   const sel = $('runSelect');
-  for (const r of runs) { const o = document.createElement('option'); o.value = r.path; o.textContent = r.label; sel.appendChild(o); }
-  const run = params.get('run') || (runs[0] && runs[0].path);
-  if (!run) { $('loading').textContent = 'Sonuç bulunamadı. Önce: python run.py senaryo.json --view'; return; }
-  if (![...sel.options].some(o => o.value === run)) { const o = document.createElement('option'); o.value = run; o.textContent = run; sel.prepend(o); }
-  sel.value = run;
-  sel.onchange = () => { history.replaceState(null, '', '?run=' + encodeURIComponent(sel.value)); loadRun(sel.value); };
-  await loadRun(run);
+  const sids = [...new Set([...RUNS.map(r => runInfo(r.path).sid), ...LIVE_SIDS.mlp, ...LIVE_SIDS.gru])].sort((a, b) =>
+    (a.startsWith('final') ? 0 : 1) - (b.startsWith('final') ? 0 : 1) || a.localeCompare(b));
+  const ad = s => s.replace(/^final_/, 'Final ').replace(/^acik_/, 'Açık senaryo ');
+  for (const [grp, f] of [['Finaller', s => s.startsWith('final')], ['Açık senaryolar', s => !s.startsWith('final')]]) {
+    const g = document.createElement('optgroup'); g.label = grp;
+    for (const s of sids.filter(f)) { const o = document.createElement('option'); o.value = s; o.textContent = ad(s); g.appendChild(o); }
+    if (g.children.length) sel.appendChild(g);
+  }
+  const firstCap = sid => ['mlp_v2', 'gru_v2'].find(k => capOK(sid, k)) || ANA.find(k => capOK(sid, k));
+  let sid = params.get('scn'), cap = params.get('cap');
+  const legacy = runInfo(params.get('run')); if (legacy) { sid = legacy.sid; cap = legacy.k; }
+  if (!sid || !sids.includes(sid)) sid = sids.includes('final_11') ? 'final_11' : sids[0];
+  if (!cap || !capOK(sid, cap)) cap = sid && firstCap(sid);
+  if (!sid || !cap) { $('loading').textContent = 'Senaryo bulunamadı. Görüntüleyiciyi şöyle açın: .venv/bin/python run.py --serve'; return; }
+  sel.onchange = () => { setPlay(false); openRun(sel.value, capOK(sel.value, S.cap) ? S.cap : firstCap(sel.value)); };
+  $('btnStart').onclick = () => {
+    if (isGru(S.cap)) openRun(S.sid, S.cap, null, true);           // yeniden başlat = yeni frames() akışı
+    else if (S.data) { S.t = S.t0; setPlay(true); }
+  };
   requestAnimationFrame(frame);
+  await openRun(sid, cap);
 }
 init();

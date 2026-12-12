@@ -22,6 +22,31 @@ class _Cap:
         self.path = path
 
 
+def gosterge_bilesenleri(L, lat, lon, sog, rot, s_, prm, model):
+    """Paneldeki çubuklar için sürekli göstergeler (0-100). Risk halkası (toplam) değişmez.
+    kara: haritadaki kara / <= 10 m sığ suya gerçek uzaklık, 100·exp(-mesafe/250 m)
+    hız : o noktadaki gerçek kaptan hızının ortancasından sapma; %10/%90 dilim = 50
+    manevra: |ROT| / o hızdaki dönüş sınırı"""
+    import shapely
+    sys.path.append(str(ROOT / "teslim" / "kod"))
+    from harita_kontrol import HaritaKontrol
+    H = HaritaKontrol(ROOT / "data/raw/v1_1/veri")
+    kx, ky = 111195.0 * np.cos(np.radians(41.1)), 111195.0
+    yasak = shapely.transform(shapely.union(H.kara, H.sig_su), lambda c: c * [kx, ky])
+    pts = shapely.points(np.asarray(lon) * kx, np.asarray(lat) * ky)
+    kara_m = shapely.distance(yasak, pts)
+    ref = ReferenceModel.load(); p = ref.profile_for(prm.length, prm.draft, prm.beam)
+    f = lambda k: np.interp(s_, p["s"], pd.Series(p[k]).interpolate(limit_direction="both").values)
+    v, vlo, vhi = f("v"), f("v_lo"), f("v_hi")
+    sap = np.where(sog >= v, (sog - v) / np.maximum(vhi - v, 0.3), (v - sog) / np.maximum(v - vlo, 0.3))
+    lim = np.array([model.rot_limit(x) for x in sog])
+    L["kara_m"] = np.round(kara_m, 0)
+    L["hiz_fark_kn"] = sog - v            # gerçek kaptan ortancasına göre fark (kn)
+    L["gost_kara"] = 100 * np.exp(-kara_m / 250.0)
+    L["gost_hiz"] = np.clip(50 * sap, 0, 100)
+    L["gost_manevra"] = np.clip(100 * np.abs(rot) / lim, 0, 100)
+
+
 def anomaliler(T, t0, t1, iz):
     """Senaryo trafiğinde AIS anomalileri. Her olay, ilk işaretlendiği kaydın zamanında (yalnızca o ana kadar
     gelmiş kayıtlarla) tespit edilir; görüntüleyici olayı ancak o andan sonra gösterir."""
@@ -48,6 +73,8 @@ def anomaliler(T, t0, t1, iz):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("scn"); ap.add_argument("cikti"); ap.add_argument("--dt", type=float, default=2.0)
+    ap.add_argument("--etiket", default="teslim", help="kayıt adı: runs/<id>__<etiket>")
+    ap.add_argument("--kaptan-adi", default="yapay kaptan (teslim izi)", help="görüntüleyicide görünen kaptan adı")
     a = ap.parse_args()
     s = O.load(a.scn); sid = s["senaryo_id"]
     iz = pd.read_csv(Path(a.cikti) / f"iz_{sid}.csv")
@@ -85,14 +112,18 @@ def main():
         log.append({**rk, "t": t, "x": own.x, "y": own.y, "cog": own.cog, "sog": own.sog, "rot": own.rot,
                     "heading": own.cog, "s": float(s_[i]), "d": float(d_[i])})
     L = pd.DataFrame(log)
+    lat_i, lon_i = np.interp(tt, iz.ts, iz.lat.values), np.interp(tt, iz.ts, iz.lon.values)
+    gosterge_bilesenleri(L, lat_i, lon_i, sog, rot, s_, prm, model)
     from kaptan.geo import resample_polyline
     px, py = resample_polyline(x30, y30, 5.0)
     res = _build_result({"name": sid}, prm, _Cap(Centerline(px, py)), L, truth, min_d, nearest, [])
-    res["meta"]["captain"] = "yapay kaptan (teslim izi)"
+    res["meta"]["captain"] = a.kaptan_adi
+    for k in ("gost_kara", "gost_hiz", "gost_manevra", "kara_m", "hiz_fark_kn"):
+        res["own"][k] = L[k].round(1).tolist()
     res["anomalies"] = anomaliler(T, t0, t1, iz)
-    save_result(res, ROOT / "runs" / f"{sid}__teslim")
+    save_result(res, ROOT / "runs" / f"{sid}__{a.etiket}")
     update_run_index(ROOT / "runs")
-    print(sid, "->", f"runs/{sid}__teslim", f"risk maks {res['metrics']['risk_max']:.0f}")
+    print(sid, "->", f"runs/{sid}__{a.etiket}", f"risk maks {res['metrics']['risk_max']:.0f}")
 
 
 if __name__ == "__main__":
