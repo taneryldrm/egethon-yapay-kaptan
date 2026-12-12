@@ -1,59 +1,59 @@
-kontrol.py raporu - 2026-12-12 09:15 - 7 senaryo - /Users/taneryildirim/Desktop/gemi/teslim/cikti
+kontrol.py raporu - 2026-12-12 15:05 - 7 senaryo - /Users/taneryildirim/Desktop/gemi/teslim/cikti
 
 === final_01 ===
-  iz: 167 adım, çıkış var
+  iz: 160 adım, çıkış var
   fizik: ihlal yok
   karaya oturma: 0 adım
-  en yakın geçiş: 71 m (adım 38, track_id 738)
+  en yakın geçiş: 120 m (adım 39, track_id 738)
   1-3. maddeler: puanlanır
-  cpa: 7918 satır, 167 adımda (değerlerin doğruluğu burada kontrol edilmez)
+  cpa: 7889 satır, 160 adımda (değerlerin doğruluğu burada kontrol edilmez)
 
 === final_03 ===
-  iz: 186 adım, çıkış var
+  iz: 175 adım, çıkış var
   fizik: ihlal yok
   karaya oturma: 0 adım
-  en yakın geçiş: 99 m (adım 2, track_id 399)
+  en yakın geçiş: 87 m (adım 2, track_id 399)
   1-3. maddeler: puanlanır
-  cpa: 8016 satır, 186 adımda (değerlerin doğruluğu burada kontrol edilmez)
+  cpa: 7857 satır, 175 adımda (değerlerin doğruluğu burada kontrol edilmez)
 
 === final_06 ===
+  iz: 150 adım, çıkış var
+  fizik: ihlal yok
+  karaya oturma: 0 adım
+  en yakın geçiş: 199 m (adım 21, track_id 2248)
+  1-3. maddeler: puanlanır
+  cpa: 5693 satır, 149 adımda (değerlerin doğruluğu burada kontrol edilmez)
+
+=== final_07 ===
+  iz: 200 adım, çıkış var
+  fizik: ihlal yok
+  karaya oturma: 0 adım
+  en yakın geçiş: 89 m (adım 62, track_id 227)
+  1-3. maddeler: puanlanır
+  cpa: 8563 satır, 200 adımda (değerlerin doğruluğu burada kontrol edilmez)
+
+=== final_10 ===
+  iz: 174 adım, çıkış var
+  fizik: ihlal yok
+  karaya oturma: 0 adım
+  en yakın geçiş: 82 m (adım 49, track_id 17649)
+  1-3. maddeler: puanlanır
+  cpa: 8818 satır, 174 adımda (değerlerin doğruluğu burada kontrol edilmez)
+
+=== final_11 ===
   iz: 177 adım, çıkış var
   fizik: ihlal yok
   karaya oturma: 0 adım
-  en yakın geçiş: 163 m (adım 34, track_id 130)
+  en yakın geçiş: 78 m (adım 38, track_id 562)
   1-3. maddeler: puanlanır
-  cpa: 6441 satır, 177 adımda (değerlerin doğruluğu burada kontrol edilmez)
-
-=== final_07 ===
-  iz: 193 adım, çıkış var
-  fizik: ihlal yok
-  karaya oturma: 0 adım
-  en yakın geçiş: 130 m (adım 55, track_id 222)
-  1-3. maddeler: puanlanır
-  cpa: 8059 satır, 193 adımda (değerlerin doğruluğu burada kontrol edilmez)
-
-=== final_10 ===
-  iz: 184 adım, çıkış var
-  fizik: ihlal yok
-  karaya oturma: 0 adım
-  en yakın geçiş: 115 m (adım 46, track_id 477)
-  1-3. maddeler: puanlanır
-  cpa: 8864 satır, 184 adımda (değerlerin doğruluğu burada kontrol edilmez)
-
-=== final_11 ===
-  iz: 182 adım, çıkış var
-  fizik: ihlal yok
-  karaya oturma: 0 adım
-  en yakın geçiş: 52 m (adım 44, track_id 3556)
-  1-3. maddeler: puanlanır
-  cpa: 7281 satır, 182 adımda (değerlerin doğruluğu burada kontrol edilmez)
+  cpa: 7294 satır, 177 adımda (değerlerin doğruluğu burada kontrol edilmez)
 
 === final_12 ===
-  iz: 188 adım, çıkış var
+  iz: 174 adım, çıkış var
   fizik: ihlal yok
   karaya oturma: 0 adım
-  en yakın geçiş: 98 m (adım 59, track_id 495)
+  en yakın geçiş: 83 m (adım 50, track_id 1385)
   1-3. maddeler: puanlanır
-  cpa: 8351 satır, 188 adımda (değerlerin doğruluğu burada kontrol edilmez)
+  cpa: 7837 satır, 174 adımda (değerlerin doğruluğu burada kontrol edilmez)
 
 7/7 senaryoda biçim hatası yok.

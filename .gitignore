@@ -6,3 +6,9 @@ __pycache__/
 # ham AIS (1,9 GB) depoda değil: GitHub Release'ten iner (scripts/kurulum.sh)
 data/raw/ais/
 data/raw/ais_veri.zip
+# deney ara çıktıları: yeniden üretilebilir, büyük (senaryo JSON'ları, simülasyon iz/cpa dosyaları, veri kopyaları)
+deneyler/**/tekrar_*.json
+deneyler/**/iz_*.csv
+deneyler/**/cpa_*.csv
+deneyler/**/senaryolar/
+deneyler/catboost_politika/veri/egitim_verisi.parquet
