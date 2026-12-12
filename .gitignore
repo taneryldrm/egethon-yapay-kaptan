@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.scratch_out/
+# ham AIS (1,9 GB) depoda değil: GitHub Release'ten iner (scripts/kurulum.sh)
+data/raw/ais/
+data/raw/ais_veri.zip

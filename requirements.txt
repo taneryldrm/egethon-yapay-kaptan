@@ -1,0 +1,11 @@
+numpy
+pandas
+pyarrow
+scipy
+shapely
+pyproj
+scikit-learn
+joblib
+matplotlib
+pillow
+# yalnızca 3B şehir verisini yeniden üretmek için (scripts/build_geo.py): osmium

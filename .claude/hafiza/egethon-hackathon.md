@@ -1,0 +1,23 @@
+---
+name: egethon-hackathon
+description: EGETHON 2026 hackathon project in ~/Desktop/gemi — AI captain for S→N tanker transit of Istanbul Strait; schedule and deliverables
+metadata:
+  node_type: memory
+  type: project
+  modified: 2026-12-11T17:22:47.224Z
+---
+
+User's team competes in EGETHON 2026 (organized by iMarine). Task: an "AI captain" that takes a tanker through the Istanbul Strait south→north, as similar to real captains as possible, with no collision or grounding. Required: 3D/AR bridge view, CPA/TCPA display, risk score. Bonus: anomaly detection and its visualization. Presentation: at most 12 slides, 7–10 min; the jury may ask to re-run a final scenario on the team's laptop.
+
+Schedule: data v1.0 2026-12-10 (AIS only), v1.1 on Fri 2026-12-11 (should add a tanker transit catalog, static map and 3 sample scenarios). The competition runs Sat 2026-12-12 09:00–18:30; the competition ship and final scenarios are announced at the start.
+
+**Why:** the hard deadline and the scoring criteria drive every priority.
+**How to apply:** favor quick, reproducible pipelines and an easy local demo. When v1.1 arrives, compare our transit extraction with their catalog. Steps 1 (data prep), 0.2 (reference route/speed profile, kaptan/reference.py) 0.3 (ship model + LOS helmsman) and 0.4 (simulator, run.py, 381 replay scenarios, eval_all.py) and 0.5 (BC model + sampling-MPC safety layer; default captain "safe" = kNN route + safety: 1.3% own-fault large collisions vs 0.8% real, 99 m RMS deviation; bc_safe keeps more distance but deviates 123 m) are done; 0.6 risk score (kaptan/risk.py RiskAssessor) and 0.8 offline Three.js viewer (viewer/, run.py --view / --serve) also done; land/coast waits for the v1.1 map. See README.md. Roadmap: 0.3 ship motion model → 0.4 simulator (replay real AIS traffic, swap in our ship) → 0.5 captain v1 → 0.6 CPA/TCPA + risk score → 0.7 leave-one-out evaluation → 0.8 web 2D map + 3D bridge view; after v1.1: map/grounding, sample scenarios, anomalies, one-command run.py. See [[egethon-data-notes]].
+
+2026-12-11: Viewer upgraded to realistic scene (viewer/scene3d.js): AIS-derived approx coastline (scripts/build_land.py → viewer/assets/land.png), sky/water shaders, procedural city, suspension bridges, ship models, wakes, day/sunset/night, cinematic cam. Replace land with v1.1 map when it arrives. User wanted "GTA-like" realism; further step discussed = Unreal/Cesium (photoreal 3D tiles) for a pre-rendered video only.
+2026-12-11 (later): User approved downloading real geo data. Land now real: Copernicus DEM (4 tiles, data/raw/geo/dem), BBBike Istanbul OSM pbf, Sentinel-2 cloudless 2016 tiles (EOX, CC BY → attribution shown bottom-right). scripts/fetch_s2.py + scripts/build_geo.py produce viewer/assets (land/outer/sat/buildings.bin/minarets). overpass-api.de bans this IP — use pbf extracts instead.
+2026-12-11: Landmarks added (scene3d _landmarks/_quays/_palaceMat; build_geo writes landmarks.json). Debug/presentation camera: window.KAPTAN.S.fixCam.
+2026-12-11: Detailed own ship + bridge interior + walkable avatar (viewer/ownship.js, cam 'avatar'). Viewer server now via 'KAPTAN_NO_BROWSER=1 run.py --serve' (no-store headers).
+2026-12-11 (night): v1.1 arrived = Drive folder veri_seti_1.1 → paket_v1_kalan.zip (user approved download) in data/raw/v1_1. Rules doc (scoring, submission format) NOT in package — ask user if found. Adapter kaptan/official.py + scripts/run_official.py: 3 open scenarios run with 0 grounding (official check), 30 s trace in out/. Weak spot: similarity to real track (e-RMS 59–177 m); organizer's s–e plot is the jury view.
+2026-12-12: Official rules PDF (v1.0) received. Key: submit by 17:30 one zip (cikti/ iz_ + cpa_ csv + kontrol_raporu.txt, kod/ self-contained calistir.py offline deterministic ≤10 min, video/ ≤3 min ≥24 FPS with speed multiplier on screen, sunum/ ≤8 slides — NOT 12). Score 20 criteria × 5; 1–3 (route e-diff, arrival-time diff, speed diff at 100 m s-grid, vs baseline = axis+9.1 kn) zeroed by grounding / <50 m to ANY ship / physics breach / no exit. Model must be the decision source; using traffic records with ts > T forbidden (code inspected). Finals + kontrol.py + ornek/calistir.py in Drive folder veri_seti_1.1 on 12 Dec.
+2026-12-12 ~10:45: Anomaly detection (criterion 20) done: kaptan/anomali.py (8 causal rule detectors + learned flow field AkisAlani from >=100 m ships; official TSS ORIENT polygons overlap in narrow strait so direction is learned, not read), scripts/anomali_tespit.py (53 days, Isolation Forest on 377 passages) -> reports/anomali/. Viewer shows anomalies (panel, 2D diamonds, 3D label, timeline ticks); finals clock shows T+.

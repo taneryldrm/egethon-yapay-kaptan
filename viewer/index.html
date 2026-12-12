@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Yapay Kaptan – İstanbul Boğazı</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css?v=8">
+<script type="importmap">
+  { "imports": { "three": "./vendor/three.module.min.js" } }
+</script>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand">⚓ Yapay Kaptan <span class="sub">İstanbul Boğazı · güneyden kuzeye tanker geçişi</span></div>
+    <div class="runsel">
+      <label>Senaryo <select id="runSelect"></select></label>
+    </div>
+    <div class="cams">
+      <button data-cam="bridge" class="on" title="Köprüüstünden bakış (fare ile sağa-sola bak)">Köprüüstü</button>
+      <button data-cam="chase" title="Arkadan takip">Takip</button>
+      <button data-cam="orbit" title="Serbest kamera">Serbest</button>
+      <button data-cam="cine" title="Sinematik dönen kamera (sunum için)">Sinematik</button>
+      <button data-cam="avatar" title="Gemide yürüyen mürettebat (ok tuşları)">Mürettebat</button>
+    </div>
+    <select id="tod" title="Günün saati"><option value="gun">☀ Gündüz</option><option value="aksam">🌅 Gün batımı</option><option value="gece">🌙 Gece</option></select>
+    <div class="toggles">
+      <label><input type="checkbox" id="tgAR" checked> AR katmanı</label>
+      <label><input type="checkbox" id="tgLabels" checked> Etiketler</label>
+      <label><input type="checkbox" id="tgGhost" checked> Gerçek kaptan</label>
+    </div>
+  </header>
+
+  <main>
+    <section id="view3d">
+      <canvas id="c3d"></canvas>
+      <div id="labels"></div>
+      <div id="hud">
+        <div class="hud-row"><span class="k">SOG</span><span id="hSog" class="v">–</span><span class="u">kn</span></div>
+        <div class="hud-row"><span class="k">HDG</span><span id="hHdg" class="v">–</span><span class="u">°</span></div>
+        <div class="hud-row"><span class="k">ROT</span><span id="hRot" class="v">–</span><span class="u">°/dk</span></div>
+        <div class="hud-row"><span class="k">COG</span><span id="hCog" class="v">–</span><span class="u">°</span></div>
+      </div>
+      <div id="compass"><div id="compassTape"></div><div class="mark"></div></div>
+      <div id="safetyBadge" class="hidden">GÜVENLİK KATMANI DEVREDE</div>
+      <div id="attrib"></div>
+      <div id="dpad" class="hidden">
+        <button data-k="ArrowUp" class="u">▲</button><button data-k="ArrowLeft" class="l">◀</button><button data-k="ArrowRight" class="r">▶</button><button data-k="ArrowDown" class="d">▼</button>
+        <button data-k="ShiftLeft" class="run">Koş</button><button id="btnFP" class="fp">Göz</button>
+      </div>
+      <div id="avatarHint" class="hidden">⬆⬇ yürü · ⬅➡ dön · Shift koş · V 1./3. şahıs · fare ile bak</div>
+    </section>
+
+    <aside id="side">
+      <div class="panel">
+        <h3>Harita</h3>
+        <canvas id="c2d"></canvas>
+        <div class="hint">Tekerlek: yakınlaştır · sürükle: kaydır · <label><input type="checkbox" id="tgFollow" checked> gemiyi takip et</label></div>
+      </div>
+
+      <div class="panel risk">
+        <h3>Risk puanı</h3>
+        <div class="risk-top">
+          <div id="riskVal" class="risk-val">–</div>
+          <div>
+            <div id="riskLvl" class="risk-lvl">–</div>
+            <div class="risk-tgt" id="riskTgt"></div>
+          </div>
+        </div>
+        <div class="bars">
+          <div class="bar"><span>Çarpışma</span><i><b id="bCol"></b></i><em id="vCol"></em></div>
+          <div class="bar"><span>Karaya / şerit</span><i><b id="bGnd"></b></i><em id="vGnd"></em></div>
+          <div class="bar"><span>Hız</span><i><b id="bSpd"></b></i><em id="vSpd"></em></div>
+          <div class="bar"><span>Manevra</span><i><b id="bMan"></b></i><em id="vMan"></em></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Hedefler <span class="small">(CPA/TCPA, risk sırasıyla)</span></h3>
+        <table id="tgtTable">
+          <thead><tr><th>Gemi</th><th>Tip</th><th>Mesafe</th><th>Kerteriz</th><th>CPA</th><th>TCPA</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h3>AIS anomalileri <span class="small" id="anCount">(şu ana kadar tespit edilen)</span></h3>
+        <div id="anList" class="anlist"></div>
+      </div>
+
+      <div class="panel">
+        <h3>Senaryo özeti</h3>
+        <div id="summary" class="summary"></div>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    <button id="btnPlay" title="Oynat / durdur (boşluk)">▶</button>
+    <select id="speed" title="Oynatma hızı">
+      <option value="1">1×</option><option value="5">5×</option><option value="20" selected>20×</option>
+      <option value="60">60×</option><option value="120">120×</option>
+    </select>
+    <div id="clock" class="clock">–</div>
+    <div class="timeline">
+      <canvas id="cTimeline"></canvas>
+      <input type="range" id="slider" min="0" max="1000" value="0" step="1">
+    </div>
+    <div id="progress" class="clock">–</div>
+  </footer>
+</div>
+<div id="loading">Yükleniyor…</div>
+<script type="module" src="app.js?v=8"></script>
+</body>
+</html>

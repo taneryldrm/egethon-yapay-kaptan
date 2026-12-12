@@ -1,0 +1,27 @@
+{
+  "name": "replay_kucuk_normal",
+  "description": "Gerçek geçiş S2N_3935_1792107448 (2026-10-15 23:37:28.915493011+00:00), L=100 m, T=4.5 m; o anki gerçek AIS trafiği",
+  "own_ship": {
+    "length": 100.0,
+    "beam": 16.0,
+    "draft": 4.5
+  },
+  "start": {
+    "t": 1792107451.0,
+    "lat": 41.00538889282412,
+    "lon": 28.998119718340405,
+    "cog": 4.482658434113547,
+    "sog": 7.574839091848449
+  },
+  "t_max_s": 9452,
+  "traffic": {
+    "source": "ais",
+    "exclude_track_ids": [
+      3935
+    ]
+  },
+  "ghost": {
+    "transit_id": "S2N_3935_1792107448",
+    "track_id": 3935
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "replay_kucuk_yogun",
+  "description": "Gerçek geçiş S2N_8773_1789124597 (2026-09-11 11:03:17.793442726+00:00), L=118 m, T=4.5 m; o anki gerçek AIS trafiği",
+  "own_ship": {
+    "length": 118.0,
+    "beam": 19.0,
+    "draft": 4.5
+  },
+  "start": {
+    "t": 1789124608.0,
+    "lat": 41.00558894248281,
+    "lon": 28.99333196042207,
+    "cog": 2.9180811026423754,
+    "sog": 6.287088416077981
+  },
+  "t_max_s": 11679,
+  "traffic": {
+    "source": "ais",
+    "exclude_track_ids": [
+      8773
+    ]
+  },
+  "ghost": {
+    "transit_id": "S2N_8773_1789124597",
+    "track_id": 8773
+  }
+}

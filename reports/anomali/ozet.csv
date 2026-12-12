@@ -1,0 +1,9 @@
+grup,tur,ad,olay,gemi,medyan_boy_m,medyan_sure_sn,isaretli_kayit,kayit_orani_binde
+veri,hiz_tutarsizligi,Hız tutarsızlığı,4671,673,23.0,0.0,6115,0.408
+veri,ais_karartma,AIS karartma,1254,109,67.0,0.0,1254,0.084
+veri,konum_sicramasi,Konum sıçraması,1116,332,27.0,0.0,1850,0.123
+davranis,ters_yon,Ters yön (TSS),616,220,66.0,30.0,5681,0.379
+veri,pruva_rota_farki,Pruva–rota farkı,584,62,38.0,247.0,60597,4.044
+davranis,ani_hiz_degisimi,Ani hız değişimi,290,150,156.0,2.5,531,0.035
+davranis,ani_donus,Ani dönüş,81,62,134.0,0.0,162,0.011
+davranis,kanalda_durma,Şeritte durma,3,1,59.0,200.0,19,0.001

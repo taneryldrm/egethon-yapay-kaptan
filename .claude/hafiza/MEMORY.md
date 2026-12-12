@@ -1,0 +1,2 @@
+- [EGETHON hackathon](egethon-hackathon.md) — AI captain tanker project, schedule, deliverables, next steps
+- [EGETHON data notes](egethon-data-notes.md) — track_id continuity, gates, missing-field rates

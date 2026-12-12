@@ -1,0 +1,16 @@
+senaryo,kaptan,gercege_rms_m,max_abs_e_m,en_yakin_buyuk_m,carpisma_bizim,sure_dk
+replay_buyuk_normal,profile,73.0,165.4,205.1,False,88.4
+replay_buyuk_normal,safe,76.0,165.4,447.2,False,89.5
+replay_buyuk_yogun,profile,97.1,122.1,16.4,False,87.8
+replay_buyuk_yogun,safe,95.7,137.7,113.7,False,91.4
+replay_buyuk_yogun,bc_safe,113.3,214.6,9.3,False,101.0
+replay_kucuk_normal,profile,133.7,144.3,222.1,False,95.0
+replay_kucuk_normal,safe,133.9,145.6,222.1,False,95.1
+replay_kucuk_yogun,profile,160.2,402.6,0.0,True,95.8
+replay_kucuk_yogun,safe,176.0,371.1,1.7,False,97.8
+replay_kucuk_yogun,bc_safe,180.7,388.4,139.2,False,102.0
+replay_orta_normal,profile,58.6,179.9,381.6,False,91.6
+replay_orta_normal,safe,59.0,180.4,381.6,False,91.4
+replay_orta_yogun,profile,135.6,155.1,0.0,True,94.5
+replay_orta_yogun,safe,138.7,154.6,123.5,False,98.1
+replay_orta_yogun,bc_safe,166.3,233.4,144.9,False,108.0
