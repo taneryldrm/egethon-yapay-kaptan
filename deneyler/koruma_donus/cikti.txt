@@ -1,0 +1,2 @@
+/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 5 leaked semaphore objects to clean up at shutdown: {'/mp-b01c05g_', '/mp-_bubne6k', '/mp-ve2h5dlg', '/mp-9u3h8eg9', '/mp-amnt6str'}
+  warnings.warn(

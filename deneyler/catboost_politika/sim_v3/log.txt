@@ -1,0 +1,88 @@
+tekrar_S2N_7724_1788366405: 283 adım, çıkış var, koruma müdahalesi 12 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+tekrar_S2N_15338_1789626057: 191 adım, çıkış var, koruma müdahalesi 1 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+tekrar_S2N_7980_1790506605: 213 adım, çıkış var, koruma müdahalesi 10 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+tekrar_S2N_17634_1791377243: 207 adım, çıkış var, koruma müdahalesi 13 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+tekrar_S2N_17908_1792521852: 216 adım, çıkış var, koruma müdahalesi 8 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+final_03: 192 adım, çıkış var, koruma müdahalesi 6 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+tekrar_S2N_9088_1788543272: 183 adım, çıkış var, koruma müdahalesi 17 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+tekrar_S2N_17172_1789516870: 168 adım, çıkış var, koruma müdahalesi 5 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+tekrar_S2N_2547_1790069022: 187 adım, çıkış var, koruma müdahalesi 3 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+tekrar_S2N_17296_1790864542: 213 adım, çıkış var, koruma müdahalesi 8 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+tekrar_S2N_15781_1791864235: 197 adım, çıkış var, koruma müdahalesi 4 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+tekrar_S2N_928_1792580572: 189 adım, çıkış var, koruma müdahalesi 5 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+acik_03: 172 adım, çıkış var, koruma müdahalesi 13 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+tekrar_S2N_3230_1788942200: 201 adım, çıkış var, koruma müdahalesi 4 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+tekrar_S2N_7033_1789123153: 165 adım, çıkış var, koruma müdahalesi 4 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+tekrar_S2N_2681_1789777651: 199 adım, çıkış var, koruma müdahalesi 1 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+tekrar_S2N_8632_1790676035: 178 adım, çıkış var, koruma müdahalesi 3 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+tekrar_S2N_17566_1791198628: 208 adım, çıkış var, koruma müdahalesi 7 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+tekrar_S2N_3061_1792141796: 183 adım, çıkış var, koruma müdahalesi 5 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+tekrar_S2N_15751_1792782180: 188 adım, çıkış var, koruma müdahalesi 6 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+final_06: 160 adım, çıkış var, koruma müdahalesi 1 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+tekrar_S2N_5971_1788869824: 177 adım, çıkış var, koruma müdahalesi 8 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+tekrar_S2N_2642_1789238517: 181 adım, çıkış var, koruma müdahalesi 11 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+tekrar_S2N_4518_1790167074: 176 adım, çıkış var, koruma müdahalesi 14 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+tekrar_S2N_2332_1791186135: 219 adım, çıkış var, koruma müdahalesi 4 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+tekrar_S2N_3282_1791892194: 178 adım, çıkış var, koruma müdahalesi 9 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+tekrar_S2N_3832_1792672194: 172 adım, çıkış var, koruma müdahalesi 9 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+final_07: 195 adım, çıkış var, koruma müdahalesi 1 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+tekrar_S2N_15316_1788307250: 183 adım, çıkış var, koruma müdahalesi 6 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+tekrar_S2N_1596_1788999302: 188 adım, çıkış var, koruma müdahalesi 0 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+tekrar_S2N_4758_1789679460: 198 adım, çıkış var, koruma müdahalesi 0 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+tekrar_S2N_3722_1790547754: 207 adım, çıkış var, koruma müdahalesi 9 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+tekrar_S2N_17591_1791288935: 219 adım, çıkış var, koruma müdahalesi 8 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+tekrar_S2N_6516_1792237259: 179 adım, çıkış var, koruma müdahalesi 6 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+acik_01: 218 adım, çıkış var, koruma müdahalesi 34 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+tekrar_S2N_16192_1788515097: 186 adım, çıkış var, koruma müdahalesi 9 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+tekrar_S2N_17016_1789184219: 182 adım, çıkış var, koruma müdahalesi 4 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+tekrar_S2N_6049_1789936538: 212 adım, çıkış var, koruma müdahalesi 2 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+tekrar_S2N_17500_1790781884: 213 adım, çıkış var, koruma müdahalesi 8 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+tekrar_S2N_7429_1791458553: 156 adım, çıkış var, koruma müdahalesi 5 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+tekrar_S2N_8483_1792322184: 180 adım, çıkış var, koruma müdahalesi 10 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+acik_02: 182 adım, çıkış var, koruma müdahalesi 2 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+final_11: 178 adım, çıkış var, koruma müdahalesi 6 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+tekrar_S2N_16068_1788689315: 177 adım, çıkış var, koruma müdahalesi 13 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+tekrar_S2N_790_1789379771: 186 adım, çıkış var, koruma müdahalesi 7 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+tekrar_S2N_17286_1790332923: 216 adım, çıkış var, koruma müdahalesi 6 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+tekrar_S2N_3230_1791118573: 201 adım, çıkış var, koruma müdahalesi 13 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+tekrar_S2N_6963_1792109603: 189 adım, çıkış var, koruma müdahalesi 27 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+final_01: 167 adım, çıkış var, koruma müdahalesi 1 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+final_12: 195 adım, çıkış var, koruma müdahalesi 15 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+tekrar_S2N_1791_1788778069: 198 adım, çıkış var, koruma müdahalesi 9 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+tekrar_S2N_17097_1789332480: 185 adım, çıkış var, koruma müdahalesi 8 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+tekrar_S2N_17336_1790254570: 188 adım, çıkış var, koruma müdahalesi 6 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+tekrar_S2N_17308_1791001326: 214 adım, çıkış var, koruma müdahalesi 0 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+tekrar_S2N_2332_1791581315: 186 adım, çıkış var, koruma müdahalesi 3 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+tekrar_S2N_16611_1792460164: 160 adım, çıkış var, koruma müdahalesi 2 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+tekrar_S2N_17917_1792866503: 175 adım, çıkış var, koruma müdahalesi 6 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+final_10: 181 adım, çıkış var, koruma müdahalesi 12 adım, denetçi müdahalesi 0 adım, kaptan: catboost + kara girdileri + güvenli DAgger
+
+=== tekrar (48 senaryo) ===
+ÖZET
+           senaryo  cikis  fizik  karaya  alti50_senaryo  en_yakin_min_m  en_yakin_medyan_m  koruma_orani   yol_m  zaman_sn  hiz_kn
+kaptan                                                                                                                             
+catboost2       48    1.0      0       0               8           3.942             89.777         0.037  81.976   179.931   0.829
+
+=== acik (3 senaryo) ===
+senaryo    kaptan  koruma_mudahale  adim  cikis  fizik_ihlal_adim  karaya_adim  en_yakin_m  alti50_adim  yol_m  zaman_sn  hiz_kn
+acik_01 catboost2               34   218   True                 0            0       71.90            0 105.55    383.88    0.66
+acik_02 catboost2                2   182   True                 0            0       84.29            0  43.93     38.14    0.40
+acik_03 catboost2               13   172   True                 0            0      110.69            0 112.35    199.90    1.15
+ÖZET
+           senaryo  cikis  fizik  karaya  alti50_senaryo  en_yakin_min_m  en_yakin_medyan_m  koruma_orani   yol_m  zaman_sn  hiz_kn
+kaptan                                                                                                                             
+catboost2        3    1.0      0       0               0          71.904             84.293         0.086  87.277   207.306   0.735
+
+=== final (7 senaryo) ===
+ senaryo    kaptan  koruma_mudahale  adim  cikis  fizik_ihlal_adim  karaya_adim  en_yakin_m  alti50_adim  yol_m  zaman_sn  hiz_kn
+final_01 catboost2                1   167   True                 0            0      160.99            0    NaN       NaN     NaN
+final_03 catboost2                6   192   True                 0            0       99.99            0    NaN       NaN     NaN
+final_06 catboost2                1   160   True                 0            0       74.27            0    NaN       NaN     NaN
+final_07 catboost2                1   195   True                 0            0       99.91            0    NaN       NaN     NaN
+final_10 catboost2               12   181   True                 0            0       51.05            0    NaN       NaN     NaN
+final_11 catboost2                6   178   True                 0            0      133.44            0    NaN       NaN     NaN
+final_12 catboost2               15   195   True                 0            0       38.30            1    NaN       NaN     NaN
+ÖZET
+           senaryo  cikis  fizik  karaya  alti50_senaryo  en_yakin_min_m  en_yakin_medyan_m  koruma_orani
+kaptan                                                                                                   
+catboost2        7    1.0      0       0               1          38.301              99.91         0.033

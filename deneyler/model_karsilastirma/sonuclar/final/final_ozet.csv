@@ -1,0 +1,15 @@
+kaynak,final,adim,cikis,karaya_oturma,fizik_ihlal_adim,min_mesafe_m,min_mesafe_adim,carpisma_adim_50m,koruma_mudahale,karar_adim,koruma_orani,kaynak_log
+secilen_model,final_01,182,True,0,0,75.5,128,0,19.0,182.0,0.104,model:ridge
+secilen_model,final_03,195,True,0,0,90.8,33,0,8.0,195.0,0.041,model:ridge
+secilen_model,final_06,176,True,0,0,48.1,55,1,3.0,176.0,0.017,model:ridge
+secilen_model,final_07,186,True,0,0,60.1,62,0,8.0,186.0,0.043,model:ridge
+secilen_model,final_10,194,True,0,0,44.3,54,1,19.0,194.0,0.098,model:ridge
+secilen_model,final_11,200,True,0,0,114.3,39,0,10.0,200.0,0.05,model:ridge
+secilen_model,final_12,181,True,0,0,79.5,74,0,30.0,181.0,0.166,model:ridge
+teslim_knn,final_01,166,True,0,0,70.5,38,0,,,,
+teslim_knn,final_03,185,True,0,0,99.3,2,0,,,,
+teslim_knn,final_06,176,True,0,0,162.7,34,0,,,,
+teslim_knn,final_07,192,True,0,0,129.8,55,0,,,,
+teslim_knn,final_10,183,True,0,0,115.1,46,0,,,,
+teslim_knn,final_11,181,True,0,0,51.6,44,0,,,,
+teslim_knn,final_12,187,True,0,0,98.2,59,0,,,,

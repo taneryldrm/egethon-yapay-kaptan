@@ -1,0 +1,78 @@
+{
+ "senaryo": "acik_03",
+ "adim": 24,
+ "T_rel_sn": 720.0,
+ "kaynak": "model:ridge",
+ "konum": {
+  "lat": 41.04478507991293,
+  "lon": 29.030791795082767,
+  "cog": 55.683815,
+  "sog": 10.775405
+ },
+ "modele_giren_trafik_gemi_sayisi_2nm": 88,
+ "en_son_kayit_ts_rel": 720.0,
+ "modelin_T_anindaki_trafik_ozeti": {
+  "n_1nm_log": 3.1355,
+  "n_2nm_log": 4.4886,
+  "yakin1_ileri_km": 0.1048,
+  "yakin1_sancak_km": -0.3178,
+  "yakin1_goreli_vileri_10kn": -0.1976,
+  "yakin1_goreli_vsancak_10kn": -0.0136,
+  "yakin1_cpa_km": 0.3243,
+  "yakin1_tcpa_10dk": 0.1353,
+  "yakin1_boy_100m": 0.27,
+  "yakin1_var": 1.0,
+  "yakin2_ileri_km": -0.2077,
+  "yakin2_sancak_km": -0.458,
+  "yakin2_goreli_vileri_10kn": -1.0775,
+  "yakin2_goreli_vsancak_10kn": 0.0,
+  "yakin2_cpa_km": 0.5029,
+  "yakin2_tcpa_10dk": -0.0625,
+  "yakin2_boy_100m": 0.4,
+  "yakin2_var": 1.0,
+  "yakin3_ileri_km": 0.3691,
+  "yakin3_sancak_km": -0.3447,
+  "yakin3_goreli_vileri_10kn": -0.5981,
+  "yakin3_goreli_vsancak_10kn": -0.0241,
+  "yakin3_cpa_km": 0.3593,
+  "yakin3_tcpa_10dk": 0.1921,
+  "yakin3_boy_100m": 0.17,
+  "yakin3_var": 1.0,
+  "risk_min_cpa_km": 0.0707,
+  "risk_tcpa_10dk": 0.1947,
+  "risk_n_cpa300": 4.0,
+  "risk_var": 1.0,
+  "onde_mesafe_km": 1.0022,
+  "onde_goreli_v_10kn": -1.6389,
+  "onde_var": 1.0
+ },
+ "sabit_girdiler": {
+  "boy_100m": 2.75,
+  "en_10m": 4.8,
+  "su_cekimi_10m": 1.53,
+  "knn_e_fark_0m": 1.0252,
+  "knn_e_fark_500m": 0.9673,
+  "knn_e_fark_1000m": 0.8324,
+  "knn_e_fark_2000m": 0.6388,
+  "knn_hiz_0m_10kn": 1.0438,
+  "knn_hiz_1000m_10kn": 0.9938
+ },
+ "model_cikti": {
+  "rota_eksen_farki_der": 2.5340626661047736,
+  "eksen_yonu_der": 52.5299549294101,
+  "hiz_kn": 10.644591452037915
+ },
+ "onerilen": {
+  "rota": 55.064017595514876,
+  "hiz": 10.644591452037915
+ },
+ "fizik_sinirindan_sonra": {
+  "rota": 55.064017595514876,
+  "hiz": 10.644591452037915
+ },
+ "uygulanan_koruma_sonrasi": {
+  "rota": 40.783815,
+  "hiz": 11.575405
+ },
+ "koruma_mudahale": true
+}

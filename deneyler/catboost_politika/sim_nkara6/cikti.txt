@@ -1,0 +1,159 @@
+tekrar_S2N_9088_1788543272: 176 adım, çıkış var, koruma müdahalesi 18 adım, kaptan: catboost (aynı politika girdileri)
+tekrar_S2N_1791_1788778069: 201 adım, çıkış var, koruma müdahalesi 18 adım, kaptan: catboost (aynı politika girdileri)
+tekrar_S2N_7033_1789123153: 162 adım, çıkış var, koruma müdahalesi 3 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+tekrar_S2N_17172_1789516870: 169 adım, çıkış var, koruma müdahalesi 13 adım, kaptan: catboost (aynı politika girdileri)
+tekrar_S2N_6049_1789936538: 230 adım, çıkış var, koruma müdahalesi 2 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+tekrar_S2N_17286_1790332923: 195 adım, çıkış var, koruma müdahalesi 10 adım, kaptan: catboost (aynı politika girdileri)
+tekrar_S2N_17500_1790781884: 204 adım, çıkış var, koruma müdahalesi 39 adım, kaptan: catboost (aynı politika girdileri)
+tekrar_S2N_17566_1791198628: 190 adım, çıkış var, koruma müdahalesi 11 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+tekrar_S2N_2332_1791581315: 176 adım, çıkış var, koruma müdahalesi 1 adım, kaptan: catboost (aynı politika girdileri)
+tekrar_S2N_6963_1792109603: 182 adım, çıkış var, koruma müdahalesi 8 adım, kaptan: catboost (aynı politika girdileri)
+tekrar_S2N_8483_1792322184: 180 adım, çıkış var, koruma müdahalesi 23 adım, kaptan: catboost (aynı politika girdileri)
+tekrar_S2N_15751_1792782180: 182 adım, çıkış var, koruma müdahalesi 6 adım, kaptan: catboost (aynı politika girdileri)
+acik_03: 154 adım, çıkış var, koruma müdahalesi 5 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+final_07: 193 adım, çıkış var, koruma müdahalesi 2 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+tekrar_S2N_7724_1788366405: 271 adım, çıkış var, koruma müdahalesi 21 adım, kaptan: catboost (aynı politika girdileri)
+tekrar_S2N_5971_1788869824: 164 adım, çıkış var, koruma müdahalesi 10 adım, kaptan: catboost (aynı politika girdileri)
+tekrar_S2N_17016_1789184219: 167 adım, çıkış var, koruma müdahalesi 1 adım, kaptan: catboost (aynı politika girdileri)
+tekrar_S2N_17097_1789332480: 156 adım, çıkış var, koruma müdahalesi 2 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+tekrar_S2N_4758_1789679460: 192 adım, çıkış var, koruma müdahalesi 2 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+tekrar_S2N_17336_1790254570: 167 adım, çıkış var, koruma müdahalesi 3 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+tekrar_S2N_8632_1790676035: 173 adım, çıkış var, koruma müdahalesi 4 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+tekrar_S2N_3230_1791118573: 184 adım, çıkış var, koruma müdahalesi 12 adım, kaptan: catboost (aynı politika girdileri)
+tekrar_S2N_17591_1791288935: 201 adım, çıkış var, koruma müdahalesi 13 adım, kaptan: catboost (aynı politika girdileri)
+tekrar_S2N_15781_1791864235: 189 adım, çıkış var, koruma müdahalesi 5 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+tekrar_S2N_6516_1792237259: 174 adım, çıkış var, koruma müdahalesi 6 adım, kaptan: catboost (aynı politika girdileri)
+tekrar_S2N_928_1792580572: 179 adım, çıkış var, koruma müdahalesi 6 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+acik_01: 190 adım, çıkış var, koruma müdahalesi 6 adım, kaptan: catboost (aynı politika girdileri)
+acik_03: 152 adım, çıkış var, koruma müdahalesi 8 adım, kaptan: catboost (aynı politika girdileri)
+final_07: 179 adım, çıkış var, koruma müdahalesi 8 adım, kaptan: catboost (aynı politika girdileri)
+tekrar_S2N_15316_1788307250: 170 adım, çıkış var, koruma müdahalesi 1 adım, kaptan: catboost (aynı politika girdileri)
+tekrar_S2N_16068_1788689315: 177 adım, çıkış var, koruma müdahalesi 12 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+tekrar_S2N_1596_1788999302: 184 adım, çıkış var, koruma müdahalesi 3 adım, kaptan: catboost (aynı politika girdileri)
+tekrar_S2N_2642_1789238517: 173 adım, çıkış var, koruma müdahalesi 16 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+tekrar_S2N_2681_1789777651: 193 adım, çıkış var, koruma müdahalesi 1 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+tekrar_S2N_17336_1790254570: 167 adım, çıkış var, koruma müdahalesi 3 adım, kaptan: catboost (aynı politika girdileri)
+tekrar_S2N_3722_1790547754: 185 adım, çıkış var, koruma müdahalesi 4 adım, kaptan: catboost (aynı politika girdileri)
+tekrar_S2N_17296_1790864542: 208 adım, çıkış var, koruma müdahalesi 16 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+tekrar_S2N_17634_1791377243: 185 adım, çıkış var, koruma müdahalesi 9 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+tekrar_S2N_3282_1791892194: 165 adım, çıkış var, koruma müdahalesi 3 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+tekrar_S2N_8483_1792322184: 176 adım, çıkış var, koruma müdahalesi 12 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+tekrar_S2N_15751_1792782180: 191 adım, çıkış var, koruma müdahalesi 22 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+final_01: 157 adım, çıkış var, koruma müdahalesi 6 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+final_11: 160 adım, çıkış var, koruma müdahalesi 2 adım, kaptan: catboost (aynı politika girdileri)
+tekrar_S2N_15316_1788307250: 168 adım, çıkış var, koruma müdahalesi 0 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+tekrar_S2N_1791_1788778069: 194 adım, çıkış var, koruma müdahalesi 11 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+tekrar_S2N_7033_1789123153: 160 adım, çıkış var, koruma müdahalesi 4 adım, kaptan: catboost (aynı politika girdileri)
+tekrar_S2N_790_1789379771: 184 adım, çıkış var, koruma müdahalesi 11 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+tekrar_S2N_2681_1789777651: 194 adım, çıkış var, koruma müdahalesi 1 adım, kaptan: catboost (aynı politika girdileri)
+tekrar_S2N_4518_1790167074: 167 adım, çıkış var, koruma müdahalesi 7 adım, kaptan: catboost (aynı politika girdileri)
+tekrar_S2N_3722_1790547754: 187 adım, çıkış var, koruma müdahalesi 3 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+tekrar_S2N_17308_1791001326: 198 adım, çıkış var, koruma müdahalesi 3 adım, kaptan: catboost (aynı politika girdileri)
+tekrar_S2N_2332_1791186135: 213 adım, çıkış var, koruma müdahalesi 9 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+tekrar_S2N_7429_1791458553: 149 adım, çıkış var, koruma müdahalesi 3 adım, kaptan: catboost (aynı politika girdileri)
+tekrar_S2N_3282_1791892194: 176 adım, çıkış var, koruma müdahalesi 23 adım, kaptan: catboost (aynı politika girdileri)
+tekrar_S2N_17908_1792521852: 195 adım, çıkış var, koruma müdahalesi 13 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+acik_01: 192 adım, çıkış var, koruma müdahalesi 8 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+final_06: 154 adım, çıkış var, koruma müdahalesi 2 adım, kaptan: catboost (aynı politika girdileri)
+final_11: 161 adım, çıkış var, koruma müdahalesi 4 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+tekrar_S2N_9088_1788543272: 186 adım, çıkış var, koruma müdahalesi 34 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+tekrar_S2N_1596_1788999302: 185 adım, çıkış var, koruma müdahalesi 0 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+tekrar_S2N_17097_1789332480: 151 adım, çıkış var, koruma müdahalesi 3 adım, kaptan: catboost (aynı politika girdileri)
+tekrar_S2N_15338_1789626057: 180 adım, çıkış var, koruma müdahalesi 5 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+tekrar_S2N_2547_1790069022: 187 adım, çıkış var, koruma müdahalesi 3 adım, kaptan: catboost (aynı politika girdileri)
+tekrar_S2N_7980_1790506605: 197 adım, çıkış var, koruma müdahalesi 7 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+tekrar_S2N_17308_1791001326: 197 adım, çıkış var, koruma müdahalesi 3 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+tekrar_S2N_2332_1791186135: 211 adım, çıkış var, koruma müdahalesi 7 adım, kaptan: catboost (aynı politika girdileri)
+tekrar_S2N_17634_1791377243: 183 adım, çıkış var, koruma müdahalesi 8 adım, kaptan: catboost (aynı politika girdileri)
+tekrar_S2N_6963_1792109603: 184 adım, çıkış var, koruma müdahalesi 5 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+tekrar_S2N_16611_1792460164: 152 adım, çıkış var, koruma müdahalesi 0 adım, kaptan: catboost (aynı politika girdileri)
+tekrar_S2N_3832_1792672194: 154 adım, çıkış var, koruma müdahalesi 8 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+acik_02: 171 adım, çıkış var, koruma müdahalesi 1 adım, kaptan: catboost (aynı politika girdileri)
+final_03: 175 adım, çıkış var, koruma müdahalesi 3 adım, kaptan: catboost (aynı politika girdileri)
+final_10: 177 adım, çıkış var, koruma müdahalesi 10 adım, kaptan: catboost (aynı politika girdileri)
+tekrar_S2N_16192_1788515097: 171 adım, çıkış var, koruma müdahalesi 0 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+tekrar_S2N_5971_1788869824: 164 adım, çıkış var, koruma müdahalesi 10 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+tekrar_S2N_17016_1789184219: 166 adım, çıkış var, koruma müdahalesi 2 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+tekrar_S2N_790_1789379771: 182 adım, çıkış var, koruma müdahalesi 10 adım, kaptan: catboost (aynı politika girdileri)
+tekrar_S2N_4758_1789679460: 188 adım, çıkış var, koruma müdahalesi 2 adım, kaptan: catboost (aynı politika girdileri)
+tekrar_S2N_4518_1790167074: 170 adım, çıkış var, koruma müdahalesi 14 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+tekrar_S2N_8632_1790676035: 173 adım, çıkış var, koruma müdahalesi 4 adım, kaptan: catboost (aynı politika girdileri)
+tekrar_S2N_3230_1791118573: 205 adım, çıkış var, koruma müdahalesi 30 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+tekrar_S2N_7429_1791458553: 148 adım, çıkış var, koruma müdahalesi 9 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+tekrar_S2N_3061_1792141796: 173 adım, çıkış var, koruma müdahalesi 5 adım, kaptan: catboost (aynı politika girdileri)
+tekrar_S2N_16611_1792460164: 151 adım, çıkış var, koruma müdahalesi 0 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+tekrar_S2N_3832_1792672194: 152 adım, çıkış var, koruma müdahalesi 7 adım, kaptan: catboost (aynı politika girdileri)
+acik_02: 170 adım, çıkış var, koruma müdahalesi 0 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+final_06: 153 adım, çıkış var, koruma müdahalesi 5 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+final_12: 192 adım, çıkış var, koruma müdahalesi 23 adım, kaptan: catboost (aynı politika girdileri)
+tekrar_S2N_16192_1788515097: 170 adım, çıkış var, koruma müdahalesi 2 adım, kaptan: catboost (aynı politika girdileri)
+tekrar_S2N_16068_1788689315: 179 adım, çıkış var, koruma müdahalesi 12 adım, kaptan: catboost (aynı politika girdileri)
+tekrar_S2N_3230_1788942200: 184 adım, çıkış var, koruma müdahalesi 9 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+tekrar_S2N_17172_1789516870: 170 adım, çıkış var, koruma müdahalesi 10 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+tekrar_S2N_6049_1789936538: 238 adım, çıkış var, koruma müdahalesi 2 adım, kaptan: catboost (aynı politika girdileri)
+tekrar_S2N_17286_1790332923: 200 adım, çıkış var, koruma müdahalesi 6 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+tekrar_S2N_17500_1790781884: 205 adım, çıkış var, koruma müdahalesi 29 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+tekrar_S2N_17566_1791198628: 190 adım, çıkış var, koruma müdahalesi 11 adım, kaptan: catboost (aynı politika girdileri)
+tekrar_S2N_2332_1791581315: 173 adım, çıkış var, koruma müdahalesi 1 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+tekrar_S2N_3061_1792141796: 169 adım, çıkış var, koruma müdahalesi 8 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+tekrar_S2N_17908_1792521852: 192 adım, çıkış var, koruma müdahalesi 14 adım, kaptan: catboost (aynı politika girdileri)
+tekrar_S2N_17917_1792866503: 170 adım, çıkış var, koruma müdahalesi 6 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+final_01: 157 adım, çıkış var, koruma müdahalesi 7 adım, kaptan: catboost (aynı politika girdileri)
+final_10: 192 adım, çıkış var, koruma müdahalesi 34 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+tekrar_S2N_7724_1788366405: 265 adım, çıkış var, koruma müdahalesi 19 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+tekrar_S2N_3230_1788942200: 178 adım, çıkış var, koruma müdahalesi 11 adım, kaptan: catboost (aynı politika girdileri)
+tekrar_S2N_2642_1789238517: 181 adım, çıkış var, koruma müdahalesi 14 adım, kaptan: catboost (aynı politika girdileri)
+tekrar_S2N_15338_1789626057: 177 adım, çıkış var, koruma müdahalesi 8 adım, kaptan: catboost (aynı politika girdileri)
+tekrar_S2N_2547_1790069022: 187 adım, çıkış var, koruma müdahalesi 2 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+tekrar_S2N_7980_1790506605: 196 adım, çıkış var, koruma müdahalesi 8 adım, kaptan: catboost (aynı politika girdileri)
+tekrar_S2N_17296_1790864542: 217 adım, çıkış var, koruma müdahalesi 25 adım, kaptan: catboost (aynı politika girdileri)
+tekrar_S2N_17591_1791288935: 200 adım, çıkış var, koruma müdahalesi 9 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+tekrar_S2N_15781_1791864235: 188 adım, çıkış var, koruma müdahalesi 6 adım, kaptan: catboost (aynı politika girdileri)
+tekrar_S2N_6516_1792237259: 171 adım, çıkış var, koruma müdahalesi 6 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+tekrar_S2N_928_1792580572: 180 adım, çıkış var, koruma müdahalesi 7 adım, kaptan: catboost (aynı politika girdileri)
+tekrar_S2N_17917_1792866503: 176 adım, çıkış var, koruma müdahalesi 11 adım, kaptan: catboost (aynı politika girdileri)
+final_03: 173 adım, çıkış var, koruma müdahalesi 3 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+final_12: 184 adım, çıkış var, koruma müdahalesi 17 adım, kaptan: politika (öğrenilmiş 30 sn karar modeli)
+
+=== tekrar (48 senaryo) ===
+ÖZET
+          senaryo  cikis  fizik  karaya  alti50_senaryo  en_yakin_min_m  en_yakin_medyan_m  koruma_orani   yol_m  zaman_sn  hiz_kn
+kaptan                                                                                                                            
+catboost       48    1.0      0       0               3          25.534             90.188         0.049  84.532   176.538   0.887
+politika       48    1.0      0       0               3          39.659             86.532         0.046  87.785   180.644   0.901
+
+=== acik (3 senaryo) ===
+senaryo   kaptan  koruma_mudahale  adim  cikis  fizik_ihlal_adim  karaya_adim  en_yakin_m  alti50_adim  yol_m  zaman_sn  hiz_kn
+acik_01 politika                8   192   True                 0            0       78.43            0  96.67    137.19    0.35
+acik_01 catboost                6   190   True                 0            0       64.22            0 127.52    228.35    0.36
+acik_02 politika                0   170   True                 0            0      177.29            0  60.90     86.65    0.73
+acik_02 catboost                1   171   True                 0            0      177.27            0  53.46     68.63    0.72
+acik_03 politika                5   154   True                 0            0       80.02            0 110.46    301.71    1.96
+acik_03 catboost                8   152   True                 0            0       81.03            0  76.81    340.49    2.11
+ÖZET
+          senaryo  cikis  fizik  karaya  alti50_senaryo  en_yakin_min_m  en_yakin_medyan_m  koruma_orani   yol_m  zaman_sn  hiz_kn
+kaptan                                                                                                                            
+catboost        3    1.0      0       0               0          64.217             81.031         0.029  85.928   212.486   1.064
+politika        3    1.0      0       0               0          78.430             80.017         0.025  89.343   175.184   1.011
+
+=== final (7 senaryo) ===
+ senaryo   kaptan  koruma_mudahale  adim  cikis  fizik_ihlal_adim  karaya_adim  en_yakin_m  alti50_adim  yol_m  zaman_sn  hiz_kn
+final_01 politika                6   157   True                 0            0      112.54            0    NaN       NaN     NaN
+final_01 catboost                7   157   True                 0            0      105.10            0    NaN       NaN     NaN
+final_03 politika                3   173   True                 0            0       97.40            0    NaN       NaN     NaN
+final_03 catboost                3   175   True                 0            0       99.70            0    NaN       NaN     NaN
+final_06 politika                5   153   True                 0            0       84.58            0    NaN       NaN     NaN
+final_06 catboost                2   154   True                 0            0       56.14            0    NaN       NaN     NaN
+final_07 politika                2   193   True                 0            0      104.84            0    NaN       NaN     NaN
+final_07 catboost                8   179   True                 0            0       59.34            0    NaN       NaN     NaN
+final_10 politika               34   192   True                 0            0        5.13            1    NaN       NaN     NaN
+final_10 catboost               10   177   True                 0            0       78.51            0    NaN       NaN     NaN
+final_11 politika                4   161   True                 0            0       71.89            0    NaN       NaN     NaN
+final_11 catboost                2   160   True                 0            0      108.58            0    NaN       NaN     NaN
+final_12 politika               17   184   True                 0            0       43.85            1    NaN       NaN     NaN
+final_12 catboost               23   192   True                 0            0       31.92            2    NaN       NaN     NaN
+ÖZET
+          senaryo  cikis  fizik  karaya  alti50_senaryo  en_yakin_min_m  en_yakin_medyan_m  koruma_orani
+kaptan                                                                                                  
+catboost        7    1.0      0       0               1          31.918             78.515         0.046
+politika        7    1.0      0       0               2           5.130             84.580         0.059

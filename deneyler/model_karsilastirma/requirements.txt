@@ -1,0 +1,11 @@
+numpy
+pandas
+pyarrow
+scipy
+shapely
+pyproj
+scikit-learn
+joblib
+matplotlib
+torch
+catboost

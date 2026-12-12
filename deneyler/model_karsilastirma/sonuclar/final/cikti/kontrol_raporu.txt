@@ -1,0 +1,61 @@
+kontrol.py raporu - 2026-12-12 11:33 - 7 senaryo - /Users/taneryildirim/Desktop/gemi/deneyler/model_karsilastirma/sonuclar/final/cikti
+
+=== final_01 ===
+  iz: 183 adım, çıkış var
+  fizik: ihlal yok
+  karaya oturma: 0 adım
+  en yakın geçiş: 75 m (adım 128, track_id 3191)
+  1-3. maddeler: puanlanır
+  cpa: 8763 satır, 183 adımda (değerlerin doğruluğu burada kontrol edilmez)
+
+=== final_03 ===
+  iz: 196 adım, çıkış var
+  fizik: ihlal yok
+  karaya oturma: 0 adım
+  en yakın geçiş: 91 m (adım 33, track_id 342)
+  1-3. maddeler: puanlanır
+  cpa: 8689 satır, 196 adımda (değerlerin doğruluğu burada kontrol edilmez)
+
+=== final_06 ===
+  iz: 177 adım, çıkış var
+  fizik: ihlal yok
+  karaya oturma: 0 adım
+  en yakın geçiş: 48 m (adım 55, track_id 703)
+  UYARI çarpışma (50 m altı) 1 adımda: [55]
+  1-3. maddeler: bu finalde 0 (çarpışma)
+  cpa: 6581 satır, 177 adımda (değerlerin doğruluğu burada kontrol edilmez)
+
+=== final_07 ===
+  iz: 187 adım, çıkış var
+  fizik: ihlal yok
+  karaya oturma: 0 adım
+  en yakın geçiş: 60 m (adım 62, track_id 158)
+  1-3. maddeler: puanlanır
+  cpa: 8011 satır, 187 adımda (değerlerin doğruluğu burada kontrol edilmez)
+
+=== final_10 ===
+  iz: 195 adım, çıkış var
+  fizik: ihlal yok
+  karaya oturma: 0 adım
+  en yakın geçiş: 44 m (adım 54, track_id 16829)
+  UYARI çarpışma (50 m altı) 1 adımda: [54]
+  1-3. maddeler: bu finalde 0 (çarpışma)
+  cpa: 9526 satır, 195 adımda (değerlerin doğruluğu burada kontrol edilmez)
+
+=== final_11 ===
+  iz: 201 adım, çıkış var
+  fizik: ihlal yok
+  karaya oturma: 0 adım
+  en yakın geçiş: 114 m (adım 39, track_id 1830)
+  1-3. maddeler: puanlanır
+  cpa: 7796 satır, 201 adımda (değerlerin doğruluğu burada kontrol edilmez)
+
+=== final_12 ===
+  iz: 182 adım, çıkış var
+  fizik: ihlal yok
+  karaya oturma: 0 adım
+  en yakın geçiş: 80 m (adım 74, track_id 404)
+  1-3. maddeler: puanlanır
+  cpa: 7793 satır, 182 adımda (değerlerin doğruluğu burada kontrol edilmez)
+
+7/7 senaryoda biçim hatası yok.
