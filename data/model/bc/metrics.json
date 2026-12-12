@@ -1,0 +1,16 @@
+{
+  "y_d_300": {
+    "mae_model": 51.94107749287804,
+    "mae_persistence": 69.78490591272801,
+    "mae_reference": 86.54659129396906,
+    "mae_model_close_ahead": 58.10375772107137,
+    "mae_persistence_close_ahead": 97.3771423136975
+  },
+  "y_v_300": {
+    "mae_model": 0.5394484183610946,
+    "mae_persistence": 0.5974481466014802,
+    "mae_reference": 1.1190081387478652,
+    "mae_model_close_ahead": 0.6279934238418359,
+    "mae_persistence_close_ahead": 0.6702008387643108
+  }
+}
