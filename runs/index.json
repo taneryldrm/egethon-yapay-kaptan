@@ -1,0 +1,97 @@
+[
+ {
+  "path": "/runs/final_12__teslim/result.json",
+  "label": "final_12 · yapay kaptan (teslim izi) · risk maks 100",
+  "mtime": 1797059578.4674733
+ },
+ {
+  "path": "/runs/final_11__teslim/result.json",
+  "label": "final_11 · yapay kaptan (teslim izi) · risk maks 100",
+  "mtime": 1797059576.7995272
+ },
+ {
+  "path": "/runs/final_07__teslim/result.json",
+  "label": "final_07 · yapay kaptan (teslim izi) · risk maks 68",
+  "mtime": 1797059575.2704604
+ },
+ {
+  "path": "/runs/final_06__teslim/result.json",
+  "label": "final_06 · yapay kaptan (teslim izi) · risk maks 69",
+  "mtime": 1797059573.6102052
+ },
+ {
+  "path": "/runs/final_03__teslim/result.json",
+  "label": "final_03 · yapay kaptan (teslim izi) · risk maks 70",
+  "mtime": 1797059572.1045783
+ },
+ {
+  "path": "/runs/final_01__teslim/result.json",
+  "label": "final_01 · yapay kaptan (teslim izi) · risk maks 69",
+  "mtime": 1797059570.4500177
+ },
+ {
+  "path": "/runs/final_10__teslim/result.json",
+  "label": "final_10 · yapay kaptan (teslim izi) · risk maks 70",
+  "mtime": 1797059538.4953783
+ },
+ {
+  "path": "/runs/acik_03__profile/result.json",
+  "label": "acik_03 · profile_v0 · risk maks 66",
+  "mtime": 1797018628.4617069
+ },
+ {
+  "path": "/runs/acik_03__safe/result.json",
+  "label": "acik_03 · safe · risk maks 67",
+  "mtime": 1797018627.068853
+ },
+ {
+  "path": "/runs/acik_02__profile/result.json",
+  "label": "acik_02 · profile_v0 · risk maks 67",
+  "mtime": 1797018624.411286
+ },
+ {
+  "path": "/runs/acik_02__safe/result.json",
+  "label": "acik_02 · safe · risk maks 67",
+  "mtime": 1797018623.1370704
+ },
+ {
+  "path": "/runs/acik_01__profile/result.json",
+  "label": "acik_01 · profile_v0 · risk maks 47",
+  "mtime": 1797018620.7477353
+ },
+ {
+  "path": "/runs/acik_01__safe/result.json",
+  "label": "acik_01 · safe · risk maks 47",
+  "mtime": 1797018619.4572554
+ },
+ {
+  "path": "/runs/replay_orta_yogun__safe/result.json",
+  "label": "replay_orta_yogun · safe · risk maks 70",
+  "mtime": 1797015337.4841902
+ },
+ {
+  "path": "/runs/replay_orta_normal__safe/result.json",
+  "label": "replay_orta_normal · safe · risk maks 40",
+  "mtime": 1797015335.061569
+ },
+ {
+  "path": "/runs/replay_kucuk_yogun__safe/result.json",
+  "label": "replay_kucuk_yogun · safe · risk maks 100",
+  "mtime": 1797015333.7770383
+ },
+ {
+  "path": "/runs/replay_kucuk_normal__safe/result.json",
+  "label": "replay_kucuk_normal · safe · risk maks 39",
+  "mtime": 1797015331.8506098
+ },
+ {
+  "path": "/runs/replay_buyuk_yogun__safe/result.json",
+  "label": "replay_buyuk_yogun · safe · risk maks 100",
+  "mtime": 1797015330.6187289
+ },
+ {
+  "path": "/runs/replay_buyuk_normal__safe/result.json",
+  "label": "replay_buyuk_normal · safe · risk maks 40",
+  "mtime": 1797015328.9585185
+ }
+]
