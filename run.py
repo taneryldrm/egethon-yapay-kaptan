@@ -60,6 +60,11 @@ def serve(port, result_path=None):
             super().end_headers()
         def log_message(self, *a):
             pass
+        def do_GET(self):
+            for fam in ("gru", "mlp"):
+                if self.path.startswith(f"/api/{fam}/"):
+                    return gru_api(self, fam)
+            return super().do_GET()
     handler = functools.partial(NoCache, directory=str(ROOT))
     httpd = http.server.ThreadingHTTPServer(("127.0.0.1", port), handler)
     url = f"http://127.0.0.1:{port}/viewer/"
@@ -72,6 +77,52 @@ def serve(port, result_path=None):
         httpd.serve_forever()
     except KeyboardInterrupt:
         pass
+
+
+def gru_api(h, fam="gru"):
+    """Canlı model kaptanları için yerel uçlar (<fam>/<fam>_bridge.frames doğrudan bağlı; fam = gru | mlp):
+      /api/gru/scenarios                         → seçilebilir senaryolar ve modeller
+      /api/gru/context?scenario=final_11         → çizim bağlamı (şerit, köprü, anomali)
+      /api/gru/stream?scenario=final_11&model=v2 → satır başına bir JSON (meta, kareler, end)
+    Hata olursa {"type":"error"} satırı gönderilir; başka kaptana geçilmez."""
+    import json, traceback
+    from urllib.parse import urlparse, parse_qs
+    from kaptan import gru_akis
+    u = urlparse(h.path); q = {k: v[0] for k, v in parse_qs(u.query).items()}
+
+    def send_json(obj, code=200):
+        b = json.dumps(obj, ensure_ascii=False, allow_nan=False).encode()
+        h.send_response(code); h.send_header("Content-Type", "application/json; charset=utf-8")
+        h.send_header("Content-Length", str(len(b))); h.end_headers(); h.wfile.write(b)
+
+    try:
+        if u.path == f"/api/{fam}/scenarios":
+            return send_json({"scenarios": list(gru_akis.scenario_paths(fam)), "models": list(gru_akis.MODELS)})
+        if u.path == f"/api/{fam}/context":
+            return send_json(gru_akis.context(q.get("scenario", ""), fam))
+        if u.path != f"/api/{fam}/stream":
+            return send_json({"error": "bilinmeyen uç"}, 404)
+    except Exception as e:
+        return send_json({"type": "error", "message": f"{type(e).__name__}: {e}"}, 500)
+
+    h.send_response(200)
+    h.send_header("Content-Type", "application/x-ndjson; charset=utf-8")
+    h.end_headers()                      # HTTP/1.0: gövde bağlantı kapanınca biter (akış)
+    gen = gru_akis.stream(q.get("scenario", ""), q.get("model", "v2"), fam)
+    try:
+        for obj in gen:
+            h.wfile.write((json.dumps(obj, allow_nan=False, separators=(",", ":")) + "\n").encode())
+            h.wfile.flush()
+    except (BrokenPipeError, ConnectionResetError):
+        pass                             # tarayıcı akışı kesti (yeniden başlat / model değişimi)
+    except Exception as e:
+        traceback.print_exc()
+        try:
+            h.wfile.write((json.dumps({"type": "error", "message": f"{type(e).__name__}: {e}"}) + "\n").encode())
+        except Exception:
+            pass
+    finally:
+        gen.close()
 
 
 if __name__ == "__main__":

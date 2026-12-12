@@ -9,3 +9,4 @@ joblib
 matplotlib
 pillow
 # yalnızca 3B şehir verisini yeniden üretmek için (scripts/build_geo.py): osmium
+torch>=2.6,<3   # gru/gru_bridge (GRU V1/V2 kaptanları), çevrim dışı CPU çıkarımı
