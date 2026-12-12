@@ -1,0 +1,30 @@
+import sys, numpy as np, pandas as pd, matplotlib; matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from pathlib import Path
+P=Path(sys.argv[1]); out=Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
+c=pd.read_csv(P/"transits_catalog.csv"); p=pd.read_parquet(P/"transit_points.parquet")
+s=c[c.direction=="S2N"]
+print("S2N bayraklar:", {k:int((~s[k]).sum()) for k in ["is_large","q_gap_ok","q_duration_ok","q_static_ok"]}, "(False sayısı)")
+u=s[s.usable]
+print(u[["duration_min","length_m","beam_m","draft_m","sog_mean","sog_max","max_gap_s","heading_valid_frac","max_abs_rot_calc"]].describe().round(1).to_string())
+print("ship_type:", u.ship_type.value_counts().to_dict())
+print("track başına geçiş (max):", u.track_id.value_counts().max(), "farklı gemi:", u.track_id.nunique())
+q=p[p.transit_id.isin(u.transit_id)&p.in_core]
+m=q.sog.notna()&q.sog_calc.notna(); print("sog vs sog_calc MAE kn:", round((q.sog[m]-q.sog_calc[m]).abs().median(),2))
+m=q.heading.notna()&(q.sog_calc>3); dh=((q.heading[m]-q.cog_calc[m]+180)%360-180).abs()
+print("heading-cog_calc fark medyan/p95 (drift dahil):", round(dh.median(),1), round(dh.quantile(.95),1))
+m=q.rot_deg_min.notna(); print("rot_ais vs rot_calc medyan fark °/dk:", round((q.rot_deg_min[m]-q.rot_calc[m]).abs().median(),2))
+print("heading_src:", q.heading_src.value_counts(normalize=True).round(3).to_dict())
+print("kısa (<35dk)/uzun(>120dk) geçiş:", int((u.duration_min<35).sum()), int((u.duration_min>120).sum()))
+fig,ax=plt.subplots(1,2,figsize=(14,9))
+for tid,g in q.groupby("transit_id"): ax[0].plot(g.lon,g.lat,lw=.3,alpha=.4)
+ax[0].axhline(41.005,c="k",lw=.5); ax[0].axhline(41.21,c="k",lw=.5); ax[0].set_title(f"S->N kullanılabilir geçişler (n={len(u)})")
+for tid,g in q.groupby("transit_id"): ax[1].plot(g.sog_calc,g.lat,lw=.3,alpha=.3,c="b")
+b=pd.cut(q.lat,np.arange(41.0,41.22,.005)); med=q.groupby(b,observed=True).sog_calc.median()
+ax[1].plot(med.values,[i.mid for i in med.index],c="r",lw=2,label="medyan"); ax[1].set_xlabel("SOG (kn)"); ax[1].set_xlim(0,18); ax[1].legend(); ax[1].set_title("Enleme göre hız profili")
+plt.savefig(out/"transits_overview.png",dpi=100,bbox_inches="tight")
+fig,ax=plt.subplots(1,3,figsize=(15,4))
+u.duration_min.hist(bins=40,ax=ax[0]); ax[0].set_title("Geçiş süresi (dk)")
+u.length_m.hist(bins=40,ax=ax[1]); ax[1].set_title("Boy (m)")
+pd.to_datetime(u.t_in_utc).dt.hour.value_counts().sort_index().plot.bar(ax=ax[2]); ax[2].set_title("Giriş saati (UTC)")
+plt.savefig(out/"transits_stats.png",dpi=100,bbox_inches="tight")

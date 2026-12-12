@@ -1,0 +1,30 @@
+kontrol.py raporu - 2026-12-12 09:14 - 3 senaryo - /Users/taneryildirim/Desktop/gemi/teslim/c2
+
+=== acik_01 ===
+  iz: 194 adım, çıkış var
+  fizik: ihlal yok
+  karaya oturma: 0 adım
+  en yakın geçiş: 60 m (adım 30, track_id 3916)
+  1-3. maddeler: puanlanır
+  açık senaryo, gerçek ize göre: yol 132.1 m, zaman 137.4 sn, hız 0.58 kn (27.1 km karşılaştırıldı)
+  cpa: 7262 satır, 194 adımda (değerlerin doğruluğu burada kontrol edilmez)
+
+=== acik_02 ===
+  iz: 180 adım, çıkış var
+  fizik: ihlal yok
+  karaya oturma: 0 adım
+  en yakın geçiş: 153 m (adım 56, track_id 112)
+  1-3. maddeler: puanlanır
+  açık senaryo, gerçek ize göre: yol 40.1 m, zaman 14.2 sn, hız 0.39 kn (27.2 km karşılaştırıldı)
+  cpa: 6950 satır, 180 adımda (değerlerin doğruluğu burada kontrol edilmez)
+
+=== acik_03 ===
+  iz: 177 adım, çıkış var
+  fizik: ihlal yok
+  karaya oturma: 0 adım
+  en yakın geçiş: 99 m (adım 31, track_id 2129)
+  1-3. maddeler: puanlanır
+  açık senaryo, gerçek ize göre: yol 37.3 m, zaman 157.2 sn, hız 0.82 kn (27.2 km karşılaştırıldı)
+  cpa: 7114 satır, 177 adımda (değerlerin doğruluğu burada kontrol edilmez)
+
+3/3 senaryoda biçim hatası yok.
